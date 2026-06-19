@@ -1,4 +1,4 @@
-# JKMate-Knowledge
+﻿# JKMate-Knowledge
 
 Fuente de verdad para todos los productos y equipos de JKMate.
 Este repositorio NO contiene código fuente — contiene el conocimiento.
@@ -21,25 +21,25 @@ Este repositorio NO contiene código fuente — contiene el conocimiento.
 > (JediVCS / unidad N:) hacia Stored Procedures de Firebird.
 > - [`specs/_plantilla.md`](migracion-delphi/specs/_plantilla.md) — plantilla para nuevas specs
 >
-> - ### [`procesos/`](procesos/flujo-specs.md)
+> ### [`netcore/`](netcore/convenciones.md)
+> Convenciones para proyectos .NET Core: naming, async, logging con Serilog,
+> inyección de dependencias, configuración y servicios de fondo (BackgroundService).
+>
+> ### [`procesos/`](procesos/flujo-specs.md)
 > - Metodología de trabajo: flujo de specs, regla spec-primero,
 > - cómo se aprueba una spec via PR.
->
 > - ---
 >
 > ## Cómo contribuir
 >
 > 1. Cloná el repo
 > 2. 2. Creá una rama: `git checkout -b docs/nombre-del-cambio`
->    3. 3. Escribió o modificá el archivo `.md` correspondiente
->       4. 4. Abrí un Pull Request con título: `spec:` o `docs:` según corresponda
->          5. 5. Esperá al menos 1 aprobación antes de hacer merge
->            
->             6. Ver flujo completo en [`procesos/flujo-specs.md`](procesos/flujo-specs.md).
->            
->             7. ---
->            
->             8. ## Estado actual
+> 3. 3. Escribió o modificá el archivo `.md` correspondiente
+> 4. 4. Abrí un Pull Request con título: `spec:` o `docs:` según corresponda
+> 5. 5. Esperá al menos 1 aprobación antes de hacer merge
+> 6. Ver flujo completo en [`procesos/flujo-specs.md`](procesos/flujo-specs.md).
+> 7. ---
+> 8. ## Estado actual
 >
 > | Carpeta | Estado |
 > |---------|--------|
@@ -47,6 +47,7 @@ Este repositorio NO contiene código fuente — contiene el conocimiento.
 > | `firebird/` | ✅ Convenciones base |
 > | `migracion-delphi/` | ✅ Flujo + plantilla |
 > | `procesos/` | ✅ Flujo de specs |
+> | `netcore/` | ✅ Convenciones base |
 > | `lenguajes/` | 🕐 Pendiente (mes 1) |
 > | `firebird/stored-procedures.md` | 🕐 Pendiente (mes 1) |
 > 

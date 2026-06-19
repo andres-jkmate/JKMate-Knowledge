@@ -3,7 +3,6 @@
 ## ¿Qué es JKMate?
 
 JKMate es una empresa de desarrollo de software especializada en soluciones ERP.
-La sigla **JK** se usa para referirse a la empresa y al producto principal.
 
 ## Producto principal
 
