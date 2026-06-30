@@ -16,11 +16,7 @@ Este repositorio NO contiene código fuente — contiene el conocimiento.
 > Convenciones y estándares para Firebird 3.5: naming de SPs y tablas,
 > types de datos, documentación obligatoria.
 >
-> ### [`migracion-delphi/`](migracion-delphi/README.md)
-> Proceso de migración de lógica de negocio desde código Delphi
-> (JediVCS / unidad N:) hacia Stored Procedures de Firebird.
-> - [`specs/_plantilla.md`](migracion-delphi/specs/_plantilla.md) — plantilla para nuevas specs
->
+
 > ### [`netcore/`](netcore/convenciones.md)
 > Convenciones para proyectos .NET Core: naming, async, logging con Serilog,
 > inyección de dependencias, configuración y servicios de fondo (BackgroundService).
@@ -45,7 +41,6 @@ Este repositorio NO contiene código fuente — contiene el conocimiento.
 > |---------|--------|
 > | `empresa/` | ✅ Inicial completo |
 > | `firebird/` | ✅ Convenciones base |
-> | `migracion-delphi/` | ✅ Flujo + plantilla |
 > | `procesos/` | ✅ Flujo de specs |
 > | `netcore/` | ✅ Convenciones base |
 > | `lenguajes/` | 🕐 Pendiente (mes 1) |

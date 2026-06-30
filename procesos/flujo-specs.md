@@ -66,3 +66,68 @@ Ejemplo: Spec: migracion-delphi/specs/modulo-ventas.md
 
 Si no está en este repositorio, no es una spec.
 
+---
+
+## Ciclo de vida de una spec
+
+| Estado | Significado |
+|--------|-------------|
+| `Borrador` | En redacción o incompleta |
+| `En revisión` | PR abierto, recibiendo feedback |
+| `Aprobado` | Mergeada a main, lista para implementar |
+| `Completado` | Implementación y documentación terminadas |
+
+El estado se declara en las primeras líneas de `spec.md`:
+
+```
+**Estado:** Borrador
+**Fecha:** YYYY-MM-DD
+**Autor:** Nombre
+```
+
+## Estructura interna de una spec
+
+| Sección | Notas |
+|---------|-------|
+| Estado / Fecha / Autor | Cabecera de trazabilidad (siempre primero) |
+| Contexto | Por qué existe, qué problema resuelve |
+| Objetivo | Una oración: qué cambia para el usuario |
+| Alcance | Tabla Incluido / Excluido |
+| Requerimientos funcionales | IDs `RF-01`, `RF-02`... |
+| Restricciones | IDs `R-01`, `R-02`... |
+| Casos de error | IDs `CE-01`, `CE-02`... con respuesta esperada |
+| Flujo de usuario | Happy path + alternativas |
+| Esquema de datos | Solo si hay cambios en BD |
+| Componentes involucrados | Tabla: componente, tipo, cambio requerido |
+| Tests esperados | IDs `T-01`, `T-02`... (criterios de aceptación manual) |
+| Preguntas abiertas | Checkboxes `- [ ]` para lo que falta decidir |
+| Historia de cambios | Tabla fecha / cambio |
+
+## El archivo tasks.md
+
+Cada spec tiene un `tasks.md` paralelo con las tareas de implementación, organizadas en fases secuenciales:
+
+| Fase | Contenido típico |
+|------|-----------------|
+| Análisis | Relevamiento, investigación, verificación de precondiciones |
+| Implementación | Código, SQL, configuración, migraciones |
+| Validación | Ejecutar los tests `T-##` definidos en la spec |
+| Documentación | Actualizar `docs/`, ADRs, `AGENTS.md` si corresponde |
+
+Cada tarea se identifica como `TASK-01`, `TASK-02`, etc.
+Las fases son secuenciales: no se implementa sin haber terminado el análisis.
+
+Estados de tarea:
+- `☐` pendiente
+- `✅` completado
+
+## Dónde van las specs
+
+| Contenido | Repositorio |
+|-----------|-------------|
+| Feature de un proyecto específico | En el repo del proyecto, dentro de `specs/` |
+| Convención general de lenguaje o proceso | En `JKMate-Knowledge` |
+| Arquitectura de un sistema | En el repo del sistema, dentro de `docs/` |
+
+La plantilla de spec de cada proyecto vive en `specs/template/spec-template.md` de ese mismo repo.
+

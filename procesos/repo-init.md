@@ -1,0 +1,273 @@
+# Inicializar un repositorio con SDD
+
+Guía para incorporar cualquier repositorio (nuevo o existente) al flujo de Spec Driven Development.
+
+Ver [flujo-specs.md](flujo-specs.md) para entender la metodología completa.
+
+---
+
+## Opción A: Con IA (recomendado para repos existentes)
+
+1. Abrí Claude Code en la raíz del repositorio.
+2. Pegá el contenido de [prompt-init.md](prompt-init.md), reemplazando `{{nombre-repositorio}}`.
+3. El agente analiza el código y crea toda la estructura y documentación.
+4. Revisá cada archivo generado y corregí lo que sea incorrecto o incompleto.
+
+---
+
+## Opción B: Manual (recomendado para repos nuevos o muy simples)
+
+### Paso 1: Crear la estructura de carpetas
+
+```
+docs/
+  architecture/
+  decisions/
+  features/
+  conventions/
+specs/
+  template/
+.ai/
+  prompts/
+```
+
+En PowerShell:
+
+```powershell
+$dirs = @(
+  "docs\architecture", "docs\decisions", "docs\features", "docs\conventions",
+  "specs\template", ".ai\prompts"
+)
+foreach ($d in $dirs) { New-Item -ItemType Directory -Force $d }
+```
+
+### Paso 2: Crear AGENTS.md
+
+Archivo en la raíz del repo. Es la guía principal para cualquier agente de IA que trabaje en el proyecto.
+
+Secciones obligatorias:
+
+- **Objetivo del sistema** — qué hace la aplicación en una oración
+- **Stack tecnológico** — lenguajes, frameworks, versiones exactas
+- **Estructura del proyecto** — directorios principales y archivos clave
+- **Patrones observados** — cómo está organizado el código, qué patrones usa
+- **Convenciones de nombres** — tablas, clases, archivos, variables
+- **Manejo de datos** — BD, archivos de configuración, persistencia
+- **Librerías principales** — nombre y versión de las dependencias críticas
+- **Restricciones para futuros agentes** — qué NO hacer (ejemplos: "no usar ORM", "no tocar el trigger X", "no modificar el esquema sin spec aprobada")
+- **Estrategia de testing** — cómo se valida el comportamiento (tests automáticos, manuales, etc.)
+
+Si el proyecto no tiene información disponible para alguna sección, indicarlo explícitamente. No inventar.
+
+### Paso 3: Crear docs/architecture/overview.md
+
+Describir el sistema tal como existe hoy:
+
+- Objetivo de la aplicación
+- Estructura general y flujo de datos principal
+- Componentes y capas
+- Dependencias externas
+- Autenticación (si aplica)
+- Persistencia (BD, archivos, caché)
+
+Crear los archivos adicionales que apliquen al proyecto:
+
+| Archivo | Cuándo crearlo |
+|---------|---------------|
+| `backend.md` | Si hay lógica de negocio en código (API, worker, service) |
+| `frontend.md` | Si hay interfaz de usuario |
+| `database.md` | Si hay esquema de BD complejo o múltiples BDs |
+| `dependencies.md` | Si hay muchas dependencias externas o integraciones |
+
+Usar diagramas Mermaid cuando ayuden a la comprensión.
+
+### Paso 4: Documentar convenciones
+
+Crear `docs/conventions/naming.md` con las convenciones de nombres reales del proyecto:
+
+- Nombres de tablas, columnas, stored procedures
+- Nombres de clases, métodos, variables
+- Nombres de archivos y carpetas
+- Prefijos y sufijos usados
+
+Si el proyecto sigue convenciones ya documentadas en JKMate-Knowledge (Firebird, .NET Core, JK3), referenciarlas en lugar de repetirlas.
+
+### Paso 5: Crear la plantilla de specs
+
+Crear `specs/template/spec-template.md`. Modelo:
+
+```markdown
+**Estado:** Borrador
+**Fecha:** YYYY-MM-DD
+**Autor:** Nombre
+
+## Contexto
+
+*Por qué existe esta spec. Qué problema resuelve.*
+
+## Objetivo
+
+*Una oración: qué cambia para el usuario o el sistema al terminar este feature.*
+
+## Alcance
+
+| Incluido | Excluido |
+|----------|----------|
+| ...      | ...      |
+
+## Requerimientos funcionales
+
+| ID    | Descripción |
+|-------|-------------|
+| RF-01 | ...         |
+
+## Restricciones
+
+| ID   | Descripción |
+|------|-------------|
+| R-01 | ...         |
+
+## Casos de error
+
+| ID    | Descripción | Respuesta esperada |
+|-------|-------------|--------------------|
+| CE-01 | ...         | ...                |
+
+## Flujo de usuario
+
+*Happy path paso a paso. Alternativas relevantes.*
+
+## Esquema de datos
+
+*Solo si hay cambios en BD. Omitir si no aplica.*
+
+## Componentes involucrados
+
+| Componente | Tipo | Cambio requerido |
+|------------|------|-----------------|
+| ...        | ...  | ...             |
+
+## Tests esperados
+
+| ID   | Descripción |
+|------|-------------|
+| T-01 | ...         |
+
+## Preguntas abiertas
+
+- [ ] ...
+
+## Historia de cambios
+
+| Fecha | Cambio |
+|-------|--------|
+```
+
+### Paso 6: Crear .ai/context.md
+
+Máximo 100 líneas. Es el resumen rápido para orientar a cualquier IA.
+
+Incluir:
+
+- Dominio del negocio (en qué contexto vive esta aplicación)
+- Objetivo del sistema
+- Stack tecnológico resumido
+- Arquitectura en 2-3 oraciones
+- Restricciones críticas (las cosas que un agente no debe hacer)
+- Librerías o componentes clave que requieren atención especial
+
+### Paso 7: Crear o actualizar README.md
+
+Si el README no existe o es insuficiente, incluir:
+
+- Descripción del proyecto
+- Requisitos (SO, runtime, BD, etc.)
+- Instalación paso a paso
+- Variables de entorno o archivos de configuración
+- Cómo ejecutar en desarrollo
+- Cómo ejecutar en producción / desplegar
+- Estructura de carpetas principales
+- Testing (qué existe, cómo correrlo)
+
+### Paso 8: Commit inicial
+
+```bash
+git add docs/ specs/ .ai/ AGENTS.md README.md
+git commit -m "docs: inicializar estructura SDD"
+```
+
+---
+
+## Adaptaciones por tipo de proyecto
+
+### Backend .NET Core (API, microservicio)
+
+En `AGENTS.md` documentar:
+- Versión de .NET y SDK
+- Estructura de capas (Controllers, Services, Repositories, etc.)
+- Convención de rutas y endpoints
+- Autenticación (JWT, Windows Auth, API Key, etc.)
+- Cliente de BD (Dapper, EF Core, ADO.NET, FirebirdClient, etc.)
+- Logging: proveedor (Serilog, NLog) y destino (Seq, archivo, consola)
+- Configuración: `appsettings.json`, User Secrets, variables de entorno
+
+En `docs/architecture/backend.md`:
+- Diagrama de capas con Mermaid
+- Convención de respuesta de la API (estructura del JSON de respuesta, códigos HTTP)
+- Manejo de errores y excepciones
+
+### Worker .NET Core / .NET Framework
+
+En `AGENTS.md` documentar:
+- Tipo de host (BackgroundService, Windows Service, Worker Service, servicio legacy)
+- Trigger de ejecución (timer, evento, polling, cola de mensajes)
+- Qué hace el worker en cada ciclo
+- Manejo de errores y política de reintentos
+- Archivos de configuración (`appsettings.json` o `app.config`)
+- Dependencias externas (SMTP, API de terceros, colas, BD destino)
+- Efectos secundarios permanentes (qué modifica, qué envía)
+
+Restricciones típicas para agentes:
+- No cambiar el intervalo de ejecución sin spec
+- No modificar la lógica de reintentos sin entender el contrato con el sistema externo
+
+### Aplicación Delphi
+
+En `AGENTS.md` documentar:
+- Versión de Delphi y target (VCL, FMX, consola, DLL)
+- Estructura de units (forms, data modules, lógica de negocio, acceso a datos)
+- Componentes de acceso a datos (IBX, FireDAC, dbExpress, ADO)
+- Componentes de terceros relevantes (DevExpress, FastReport, etc.)
+- Cómo se despliega (exe standalone, instalador, BPL compartidos)
+- Relación con la BD: conexión directa, via stored procedures, ambas
+
+En `docs/conventions/naming.md`:
+- Convención de nombres de units, forms, data modules
+- Prefijos de variables (variables de formulario, variables de instancia, etc.)
+
+### Proyectos con Firebird
+
+Siempre documentar en `AGENTS.md`:
+- Versión de Firebird y Dialect (1 o 3)
+- Charset de la BD
+- Si la lógica de negocio vive en SPs o en el código de la aplicación
+- Convención de nombres: tablas, stored procedures, generadores, triggers, excepciones, dominios
+- Restricciones DDL específicas (Firebird no tiene DDL transaccional completo)
+- Si existe un trigger DDL de auditoría, describirlo como restricción crítica
+
+---
+
+## Checklist de validación
+
+Antes de crear la primera spec, verificar:
+
+- [ ] `AGENTS.md` existe en la raíz con todas las secciones
+- [ ] `docs/architecture/overview.md` describe la arquitectura real del proyecto
+- [ ] `docs/conventions/naming.md` documenta las convenciones vigentes
+- [ ] `specs/template/spec-template.md` existe con todas las secciones estándar
+- [ ] `.ai/context.md` existe y tiene menos de 100 líneas
+- [ ] `README.md` existe, es correcto y está actualizado
+- [ ] Todo commiteado en `main`
+
+Cuando el checklist esté completo, el repositorio está listo para SDD.
+Para crear la primera spec: ver [prompt-spec.md](prompt-spec.md).
