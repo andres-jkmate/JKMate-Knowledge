@@ -6,7 +6,7 @@ Ver [flujo-specs.md](flujo-specs.md) para entender la metodología completa.
 
 ---
 
-## Opción A: Con IA (recomendado para repos existentes)
+## Opción A: Con IA, analizando código (recomendado para repos existentes)
 
 1. Abrí Claude Code en la raíz del repositorio.
 2. Pegá el contenido de [prompt-init.md](prompt-init.md), reemplazando `{{nombre-repositorio}}`.
@@ -15,7 +15,20 @@ Ver [flujo-specs.md](flujo-specs.md) para entender la metodología completa.
 
 ---
 
-## Opción B: Manual (recomendado para repos nuevos o muy simples)
+## Opción B: Con IA, interactiva (recomendado para repos nuevos y vacíos)
+
+Para un repositorio recién creado no hay código que analizar, así que el agente releva la información preguntándole al usuario en lugar de inferirla.
+
+1. Abrí Claude Code en la raíz del repositorio (puede estar vacío).
+2. Pegá el contenido de [prompt-init-nuevo.md](prompt-init-nuevo.md), reemplazando `{{nombre-repositorio}}`.
+3. El agente te va a entrevistar en bloques (identidad del proyecto, stack, datos y persistencia, estructura, restricciones y testing) siguiendo [init-nuevo.md](init-nuevo.md).
+4. Respondé cada bloque; si no sabés algo todavía, decilo — queda marcado como "Pendiente de definir" en vez de inventarse.
+5. El agente crea la estructura y documentación con base en tus respuestas y te muestra un resumen final, incluyendo lo que quedó pendiente.
+6. Completá lo pendiente a medida que el proyecto avance.
+
+---
+
+## Opción C: Manual (recomendado para repos muy simples o sin acceso a un agente de IA)
 
 ### Paso 1: Crear la estructura de carpetas
 
@@ -262,11 +275,12 @@ Siempre documentar en `AGENTS.md`:
 Antes de crear la primera spec, verificar:
 
 - [ ] `AGENTS.md` existe en la raíz con todas las secciones
-- [ ] `docs/architecture/overview.md` describe la arquitectura real del proyecto
+- [ ] `docs/architecture/overview.md` describe la arquitectura real del proyecto (o la planeada, si es un repo nuevo vacío)
 - [ ] `docs/conventions/naming.md` documenta las convenciones vigentes
 - [ ] `specs/template/spec-template.md` existe con todas las secciones estándar
 - [ ] `.ai/context.md` existe y tiene menos de 100 líneas
 - [ ] `README.md` existe, es correcto y está actualizado
+- [ ] Si el repo empezó vacío (Opción B), no quedan secciones críticas sin resolver marcadas como "Pendiente de definir"
 - [ ] Todo commiteado en `main`
 
 Cuando el checklist esté completo, el repositorio está listo para SDD.
