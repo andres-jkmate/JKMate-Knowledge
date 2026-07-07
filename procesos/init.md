@@ -187,6 +187,20 @@ Crear specs/template/spec-template.md con las siguientes secciones en orden:
 
 ---
 
+# Fase 7: Instalar comandos de Claude Code
+
+Copiar los comandos genéricos de [comandos-template/](comandos-template/) (`spec.md` y `work.md`) a `.claude/commands/` de este repositorio.
+
+No copiarlos tal cual: cada comando tiene placeholders que hay que resolver con información real de este proyecto, relevada en las fases anteriores.
+
+- `{{RESTRICCIONES_PROYECTO}}` → reemplazar por la lista real de restricciones documentada en `AGENTS.md` (Fase 1), en el mismo formato que usan `spec.md`/`work.md` de otros proyectos (lista con justificación breve si aplica).
+- `{{TESTING_FRAMEWORK}}` → si el proyecto no tiene testing automatizado (ver "Estrategia de testing" en `AGENTS.md`), agregar una aclaración para no proponer un framework que no se usa (ej. "No hay framework de testing automatizado en este proyecto, no proponer xUnit/NUnit/Jest salvo indicación explícita"); si sí lo tiene, dejar vacío o mencionar el framework real.
+- `{{PLAN_POR_FASES}}` y `{{ARGUMENT_HINT_FASE}}` → si el proyecto tiene un plan de trabajo por fases (ej. `docs/migration-plan.md` o un roadmap similar detectado en el código/documentación), agregar un párrafo que explique cómo distinguir "número de fase del plan" de "funcionalidad nueva fuera del plan", y sumar `, o número de fase de <archivo-del-plan>` al `argument-hint`. Si no existe un plan por fases, eliminar ambos placeholders y su mención (dejar el comando enfocado solo en funcionalidades nuevas).
+
+Si el repositorio no usa Claude Code (no hay evidencia de `.claude/` ni se puede confirmar con el usuario), omitir esta fase y aclararlo en el resumen final.
+
+---
+
 # Restricciones
 
 No modificar código de producción.

@@ -202,10 +202,14 @@ Si el README no existe o es insuficiente, incluir:
 - Estructura de carpetas principales
 - Testing (qué existe, cómo correrlo)
 
-### Paso 8: Commit inicial
+### Paso 8: Instalar comandos de Claude Code (si el proyecto los usa)
+
+Copiar [comandos-template/spec.md](comandos-template/spec.md) y [comandos-template/work.md](comandos-template/work.md) a `.claude/commands/` del repositorio, reemplazando los placeholders (`{{RESTRICCIONES_PROYECTO}}`, `{{TESTING_FRAMEWORK}}`, `{{PLAN_POR_FASES}}`, `{{ARGUMENT_HINT_FASE}}`) con la información real del proyecto relevada en los pasos anteriores. Si no aplica algún placeholder (por ejemplo, no hay plan por fases), eliminarlo en vez de dejarlo sin resolver.
+
+### Paso 9: Commit inicial
 
 ```bash
-git add docs/ specs/ .ai/ AGENTS.md README.md
+git add docs/ specs/ .ai/ AGENTS.md README.md .claude/
 git commit -m "docs: inicializar estructura SDD"
 ```
 
@@ -280,8 +284,9 @@ Antes de crear la primera spec, verificar:
 - [ ] `specs/template/spec-template.md` existe con todas las secciones estándar
 - [ ] `.ai/context.md` existe y tiene menos de 100 líneas
 - [ ] `README.md` existe, es correcto y está actualizado
+- [ ] Si el proyecto usa Claude Code, `.claude/commands/spec.md` y `.claude/commands/work.md` existen y no les quedan placeholders (`{{...}}`) sin resolver
 - [ ] Si el repo empezó vacío (Opción B), no quedan secciones críticas sin resolver marcadas como "Pendiente de definir"
 - [ ] Todo commiteado en `main`
 
 Cuando el checklist esté completo, el repositorio está listo para SDD.
-Para crear la primera spec: ver [prompt-spec.md](prompt-spec.md).
+Para crear la primera spec, usá el comando `/spec` de Claude Code (instalado en el Paso 8 / Fase 7), ver [comandos-template/spec.md](comandos-template/spec.md).

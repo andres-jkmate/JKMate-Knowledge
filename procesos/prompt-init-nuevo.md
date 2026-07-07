@@ -8,12 +8,15 @@ Hacé las preguntas de a un bloque por vez y esperá mi respuesta antes de pasar
 
 Con mis respuestas, ejecutá el resto de las fases descritas en init-nuevo.md.
 
+Esto incluye la Fase 7: copiar los comandos genéricos de `comandos-template/` (`spec.md`, `work.md`) a `.claude/commands/` de este repositorio y adaptarlos (resolver los placeholders) con lo que releves en la entrevista.
+
 Crear únicamente:
 
 - documentación
 - estructura de carpetas
 - archivos markdown
 - plantillas
+- comandos de Claude Code adaptados al proyecto
 
 No crear código funcional.
 

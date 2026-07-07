@@ -230,7 +230,21 @@ Crear specs/template/spec-template.md con las siguientes secciones en orden (mis
 
 ---
 
-# Fase 7: Confirmación final
+# Fase 7: Instalar comandos de Claude Code
+
+Si en la entrevista se determinó que el proyecto va a usar Claude Code (o el usuario lo confirma en este punto), copiar los comandos genéricos de [comandos-template/](comandos-template/) (`spec.md` y `work.md`) a `.claude/commands/` de este repositorio.
+
+No copiarlos tal cual: cada comando tiene placeholders que hay que resolver con lo relevado en la entrevista (Fase 0).
+
+- `{{RESTRICCIONES_PROYECTO}}` → reemplazar por las restricciones del Bloque 5. Si todavía no hay ninguna definida, dejar una lista mínima con lo que sí se sabe (ej. "Dapper obligatorio, no EF" si se referenció una convención) y aclarar que se irá completando.
+- `{{TESTING_FRAMEWORK}}` → según la estrategia de testing del Bloque 5; si el usuario respondió "ninguna definida todavía", agregar una aclaración para no proponer un framework hasta que se decida.
+- `{{PLAN_POR_FASES}}` y `{{ARGUMENT_HINT_FASE}}` → si el proyecto va a tener un plan de trabajo por fases (poco común en un repo recién creado, pero puede pasar si ya existe un roadmap), agregar el párrafo que distingue "número de fase" de "funcionalidad nueva" y sumar `, o número de fase de <archivo-del-plan>` al `argument-hint`. Si no aplica, eliminar ambos placeholders.
+
+Si el proyecto no va a usar Claude Code, omitir esta fase y aclararlo en el resumen final (Fase 8).
+
+---
+
+# Fase 8: Confirmación final
 
 Antes de dar por terminado el proceso:
 
