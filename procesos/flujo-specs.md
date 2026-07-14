@@ -112,7 +112,7 @@ Cada spec tiene un `tasks.md` paralelo con las tareas de implementación, organi
 | Análisis | Relevamiento, investigación, verificación de precondiciones |
 | Implementación | Código, SQL, configuración, migraciones |
 | Validación | Ejecutar los tests `T-##` definidos en la spec |
-| Documentación | Actualizar `docs/`, ADRs, `AGENTS.md` si corresponde |
+| Documentación | Actualizar `docs/`, ADRs, `AGENTS.md`/`.ai/context.md` si corresponde; actualizar `docs/INDEX.md`, la fase correspondiente de `docs/roadmap.md` (si aplica) y, si la spec cierra algo relevante, agregar una entrada en `docs/CHANGELOG.md` (ver [comandos-template/spec.md](comandos-template/spec.md) y [comandos-template/work.md](comandos-template/work.md)) |
 
 Cada tarea se identifica como `TASK-01`, `TASK-02`, etc.
 Las fases son secuenciales: no se implementa sin haber terminado el análisis.

@@ -7,6 +7,8 @@ Lee antes de escribir nada:
 
 - `AGENTS.md`
 - `.ai/context.md`
+- `docs/INDEX.md` (si existe) — mapa rápido de qué hay en `docs/` y `specs/`; usalo para no releer todo antes de decidir qué abrir en detalle
+- `docs/roadmap.md` (si existe) — ¿esta funcionalidad resuelve una fase ya planificada? Si es así, referenciala en el Contexto de la spec
 - `docs/architecture/*`
 - `docs/decisions/*` (ADRs — no contradecir una decisión ya tomada; si la funcionalidad toca una decisión pendiente, listarla en "Restricciones" o como pregunta abierta en vez de asumirla)
 - `docs/conventions/naming.md` y `docs/conventions/patterns.md` (si existen)
@@ -62,7 +64,7 @@ Organizá tareas atómicas numeradas `TASK-01`, `TASK-02`... agrupadas en fases 
 - **Análisis** — relevamiento, investigación, verificar precondiciones
 - **Implementación** — código, SQL, configuración, migraciones
 - **Validación** — ejecutar los tests `T-##` definidos en la spec
-- **Documentación** — actualizar `docs/`, ADRs, `AGENTS.md` y `.ai/context.md` si corresponde
+- **Documentación** — actualizar `docs/`, ADRs, `AGENTS.md` y `.ai/context.md` si corresponde (solo el resumen corto de estado — el detalle narrativo de por qué se hizo algo va en `docs/CHANGELOG.md`, no acá); agregar una fila para esta spec en `docs/INDEX.md` (si existe), con estado `Borrador` y un resumen de una línea; si esta spec resuelve una fase de `docs/roadmap.md`, actualizar el campo `Spec:` de esa fase con el link a `specs/<numero>-<feature>/spec.md`
 
 Cada tarea con estado inicial `☐` y, si aplica, archivo/namespace de destino y verificación puntual (qué debe cumplirse para darla por terminada).
 

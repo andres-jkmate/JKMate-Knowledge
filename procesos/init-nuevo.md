@@ -185,6 +185,8 @@ docs/
     decisions/
     features/
     conventions/
+    INDEX.md       (Fase 7)
+    CHANGELOG.md   (Fase 7)
 
 specs/
     template/
@@ -230,21 +232,37 @@ Crear specs/template/spec-template.md con las siguientes secciones en orden (mis
 
 ---
 
-# Fase 7: Instalar comandos de Claude Code
+# Fase 7: Índice y changelog
 
-Si en la entrevista se determinó que el proyecto va a usar Claude Code (o el usuario lo confirma en este punto), copiar los comandos genéricos de [comandos-template/](comandos-template/) (`spec.md` y `work.md`) a `.claude/commands/` de este repositorio.
+Crear:
 
-No copiarlos tal cual: cada comando tiene placeholders que hay que resolver con lo relevado en la entrevista (Fase 0).
+docs/INDEX.md
+
+Tabla de navegación con una fila por documento ya generado en las Fases 2 a 4. En un repo recién creado va a estar casi vacía (poco o nada en `docs/decisions/` y `docs/features/` todavía) — igual crearla, con una sección de `specs/` vacía, para que ya exista el lugar donde el comando `/spec` (instalado en la Fase 8) va a agregar una fila por cada spec nueva.
+
+Crear:
+
+docs/CHANGELOG.md
+
+Historial cronológico de alto nivel, todavía vacío o con una única entrada inicial ("Alta del repositorio con estructura SDD", fecha de hoy). Este archivo es el que va a absorber, de acá en adelante, el detalle narrativo de cada spec cerrada — así `AGENTS.md` ("Estado de implementación actual") y `.ai/context.md` ("Estado actual") pueden quedar cortos (2-4 líneas: estado global + link a este changelog) en vez de ir acumulando un párrafo por fase.
+
+---
+
+# Fase 8: Instalar comandos de Claude Code
+
+Si en la entrevista se determinó que el proyecto va a usar Claude Code (o el usuario lo confirma en este punto), copiar los comandos genéricos de [comandos-template/](comandos-template/) (`spec.md`, `work.md` y `roadmap.md`) a `.claude/commands/` de este repositorio.
+
+`spec.md` y `work.md` tienen placeholders que hay que resolver con lo relevado en la entrevista (Fase 0). `roadmap.md` no tiene placeholders — se copia tal cual, sin adaptar.
 
 - `{{RESTRICCIONES_PROYECTO}}` → reemplazar por las restricciones del Bloque 5. Si todavía no hay ninguna definida, dejar una lista mínima con lo que sí se sabe (ej. "Dapper obligatorio, no EF" si se referenció una convención) y aclarar que se irá completando.
 - `{{TESTING_FRAMEWORK}}` → según la estrategia de testing del Bloque 5; si el usuario respondió "ninguna definida todavía", agregar una aclaración para no proponer un framework hasta que se decida.
 - `{{PLAN_POR_FASES}}` y `{{ARGUMENT_HINT_FASE}}` → si el proyecto va a tener un plan de trabajo por fases (poco común en un repo recién creado, pero puede pasar si ya existe un roadmap), agregar el párrafo que distingue "número de fase" de "funcionalidad nueva" y sumar `, o número de fase de <archivo-del-plan>` al `argument-hint`. Si no aplica, eliminar ambos placeholders.
 
-Si el proyecto no va a usar Claude Code, omitir esta fase y aclararlo en el resumen final (Fase 8).
+Si el proyecto no va a usar Claude Code, omitir esta fase y aclararlo en el resumen final (Fase 9). Si en la entrevista el usuario mencionó un plan por fases, sugerir correr `/roadmap` para volcarlo a `docs/roadmap.md` una vez instalados los comandos.
 
 ---
 
-# Fase 8: Confirmación final
+# Fase 9: Confirmación final
 
 Antes de dar por terminado el proceso:
 
