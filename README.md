@@ -20,6 +20,7 @@ Guía completa en [`procesos/repo-init.md`](procesos/repo-init.md). En resumen:
 
 - **Repo nuevo y vacío** → [`procesos/init-nuevo.md`](procesos/init-nuevo.md) (entrevista interactiva al usuario)
 - **Repo existente con código** → [`procesos/init.md`](procesos/init.md) (análisis automático del código)
+- **Repo con SDD manual (`.claude/commands/` editado a mano, sin `.sdd/vars.md`)** → [`procesos/migrar-a-sync.md`](procesos/migrar-a-sync.md) (checklist breve)
 
 Ambos caminos terminan generando un `.sdd/vars.md` en el proyecto y corriendo [`procesos/render-commands.ps1`](procesos/render-commands.ps1), que combina la base común (`procesos/comandos-template/`) con las particularidades de ese proyecto para producir `.claude/commands/`.
 
