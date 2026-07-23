@@ -6,12 +6,21 @@ Ver [flujo-specs.md](flujo-specs.md) para entender la metodología completa.
 
 ---
 
+## Paso 0: Clonar como hermano de JKMate-Knowledge
+
+Antes de cualquier otra cosa, asegurate de que este repositorio y `JKMate-Knowledge` estén clonados en la misma carpeta padre (hermanos), y abrí VS Code con un workspace multi-root que incluya ambos. Esto es lo que le permite tanto a `render-commands.ps1` como a Claude Code (con `@JKMate-Knowledge/...`) referenciar el hub sin copiarlo dentro de este repo.
+
+Ver [`workspace-guide.md`](workspace-guide.md) para la convención de carpetas y un `.code-workspace` de ejemplo.
+
+---
+
 ## Opción A: Con IA, analizando código (recomendado para repos existentes)
 
 1. Abrí Claude Code en la raíz del repositorio.
 2. Pegá el contenido de [prompt-init.md](prompt-init.md), reemplazando `{{nombre-repositorio}}`.
-3. El agente analiza el código y crea toda la estructura y documentación.
-4. Revisá cada archivo generado y corregí lo que sea incorrecto o incompleto.
+3. El agente analiza el código, crea toda la estructura y documentación, y genera `.sdd/vars.md` con los valores relevados.
+4. Si `JKMate-Knowledge` está disponible como hermano, el agente corre `render-commands.ps1 -Proyecto .` para generar `.claude/commands/`.
+5. Revisá cada archivo generado y corregí lo que sea incorrecto o incompleto.
 
 ---
 
@@ -23,7 +32,7 @@ Para un repositorio recién creado no hay código que analizar, así que el agen
 2. Pegá el contenido de [prompt-init-nuevo.md](prompt-init-nuevo.md), reemplazando `{{nombre-repositorio}}`.
 3. El agente te va a entrevistar en bloques (identidad del proyecto, stack, datos y persistencia, estructura, restricciones y testing) siguiendo [init-nuevo.md](init-nuevo.md).
 4. Respondé cada bloque; si no sabés algo todavía, decilo — queda marcado como "Pendiente de definir" en vez de inventarse.
-5. El agente crea la estructura y documentación con base en tus respuestas y te muestra un resumen final, incluyendo lo que quedó pendiente.
+5. El agente crea la estructura, la documentación y `.sdd/vars.md` con base en tus respuestas, corre el render si corresponde, y te muestra un resumen final, incluyendo lo que quedó pendiente.
 6. Completá lo pendiente a medida que el proyecto avance.
 
 ---
@@ -42,6 +51,7 @@ specs/
   template/
 .ai/
   prompts/
+.sdd/
 ```
 
 En PowerShell:
@@ -49,7 +59,7 @@ En PowerShell:
 ```powershell
 $dirs = @(
   "docs\architecture", "docs\decisions", "docs\features", "docs\conventions",
-  "specs\template", ".ai\prompts"
+  "specs\template", ".ai\prompts", ".sdd"
 )
 foreach ($d in $dirs) { New-Item -ItemType Directory -Force $d }
 ```
@@ -105,76 +115,9 @@ Crear `docs/conventions/naming.md` con las convenciones de nombres reales del pr
 
 Si el proyecto sigue convenciones ya documentadas en JKMate-Knowledge (Firebird, .NET Core, JK3), referenciarlas en lugar de repetirlas.
 
-### Paso 5: Crear la plantilla de specs
+### Paso 5: Copiar la plantilla de specs
 
-Crear `specs/template/spec-template.md`. Modelo:
-
-```markdown
-**Estado:** Borrador
-**Fecha:** YYYY-MM-DD
-**Autor:** Nombre
-
-## Contexto
-
-*Por qué existe esta spec. Qué problema resuelve.*
-
-## Objetivo
-
-*Una oración: qué cambia para el usuario o el sistema al terminar este feature.*
-
-## Alcance
-
-| Incluido | Excluido |
-|----------|----------|
-| ...      | ...      |
-
-## Requerimientos funcionales
-
-| ID    | Descripción |
-|-------|-------------|
-| RF-01 | ...         |
-
-## Restricciones
-
-| ID   | Descripción |
-|------|-------------|
-| R-01 | ...         |
-
-## Casos de error
-
-| ID    | Descripción | Respuesta esperada |
-|-------|-------------|--------------------|
-| CE-01 | ...         | ...                |
-
-## Flujo de usuario
-
-*Happy path paso a paso. Alternativas relevantes.*
-
-## Esquema de datos
-
-*Solo si hay cambios en BD. Omitir si no aplica.*
-
-## Componentes involucrados
-
-| Componente | Tipo | Cambio requerido |
-|------------|------|-----------------|
-| ...        | ...  | ...             |
-
-## Tests esperados
-
-| ID   | Descripción |
-|------|-------------|
-| T-01 | ...         |
-
-## Preguntas abiertas
-
-- [ ] ...
-
-## Historia de cambios
-
-| Fecha | Cambio |
-|-------|--------|
-```
+Copiar tal cual [`JKMate-Knowledge/procesos/spec-template.md`](spec-template.md) a `specs/template/spec-template.md` de este repositorio. No redefinir la estructura acá — es la misma plantilla base para todos los proyectos. Si este proyecto necesita algo distinto (por ejemplo, una sección extra), la forma correcta es proponerlo como cambio a `spec-template.md` en el hub, no reescribir la copia local por separado.
 
 ### Paso 6: Crear .ai/context.md
 
@@ -204,22 +147,29 @@ Si el README no existe o es insuficiente, incluir:
 
 ### Paso 8: Crear docs/INDEX.md y docs/CHANGELOG.md
 
-`docs/INDEX.md` — tabla de navegación con una fila por documento ya creado en los pasos 3 y 4 (`architecture/`, `decisions/` con su estado, `conventions/`) y por cada módulo de `docs/features/`, más una sección de `specs/` (vacía si todavía no hay ninguna). Sirve para no tener que abrir todos los documentos para saber qué hay.
+`docs/INDEX.md` — tabla de navegación con una fila por documento ya creado en los pasos 3 y 4 (`architecture/`, `decisions/` con su estado, `conventions/`) y por cada módulo de `docs/features/`, más una sección de `specs/` (vacía si todavía no hay ninguna).
 
-`docs/CHANGELOG.md` — historial cronológico de alto nivel. Alcanza con una entrada inicial ("Alta de estructura SDD", fecha de hoy) si el repo no tenía documentación previa. Este archivo es el que va a ir absorbiendo, de acá en adelante, el detalle narrativo de cada spec cerrada (ver [comandos-template/work.md](comandos-template/work.md)) — así el "Estado actual" de `AGENTS.md` y `.ai/context.md` puede quedar corto en vez de crecer con un párrafo por spec.
+`docs/CHANGELOG.md` — historial cronológico de alto nivel. Alcanza con una entrada inicial ("Alta de estructura SDD", fecha de hoy) si el repo no tenía documentación previa. Este archivo va a ir absorbiendo, de acá en adelante, el detalle narrativo de cada spec cerrada (ver [comandos-template/work.md](comandos-template/work.md)) — así el "Estado actual" de `AGENTS.md` y `.ai/context.md` puede quedar corto en vez de crecer con un párrafo por spec.
 
-### Paso 9: Instalar comandos de Claude Code (si el proyecto los usa)
+### Paso 9: Generar .sdd/vars.md y renderizar comandos (si el proyecto usa Claude Code)
 
-Copiar [comandos-template/spec.md](comandos-template/spec.md), [comandos-template/work.md](comandos-template/work.md) y [comandos-template/roadmap.md](comandos-template/roadmap.md) a `.claude/commands/` del repositorio.
+No copiar ni editar a mano [comandos-template/spec.md](comandos-template/spec.md), [comandos-template/work.md](comandos-template/work.md) ni [comandos-template/roadmap.md](comandos-template/roadmap.md). En su lugar:
 
-`spec.md` y `work.md` tienen placeholders (`{{RESTRICCIONES_PROYECTO}}`, `{{TESTING_FRAMEWORK}}`, `{{PLAN_POR_FASES}}`, `{{ARGUMENT_HINT_FASE}}`) que hay que reemplazar con la información real del proyecto relevada en los pasos anteriores. Si no aplica algún placeholder (por ejemplo, no hay plan por fases), eliminarlo en vez de dejarlo sin resolver.
+1. Crear `.sdd/vars.md` en la raíz de este repositorio a partir de [`vars-template.md`](vars-template.md), completando `RESTRICCIONES_PROYECTO` y `TESTING_FRAMEWORK` con información real del proyecto (nunca dejarlos vacíos del todo — si no aplica algo, decirlo explícitamente) y `PLAN_POR_FASES`/`ARGUMENT_HINT_FASE` solo si el proyecto tiene un plan de trabajo por fases.
+2. Correr, desde la raíz de este repositorio:
 
-`roadmap.md` no tiene placeholders — se copia tal cual. Si el proyecto ya tiene un plan por fases (roadmap detectado en el código o mencionado por el usuario), sugerir correr `/roadmap` para volcarlo a `docs/roadmap.md` una vez copiados los comandos.
+   ```powershell
+   ..\JKMate-Knowledge\procesos\render-commands.ps1 -Proyecto .
+   ```
+
+3. Confirmar que `.claude/commands/spec.md`, `work.md` y `roadmap.md` quedaron sin placeholders `{{...}}` sin resolver.
+
+Si el proyecto ya tiene un plan por fases, sugerir correr `/roadmap` para volcarlo a `docs/roadmap.md` una vez renderizados los comandos.
 
 ### Paso 10: Commit inicial
 
 ```bash
-git add docs/ specs/ .ai/ AGENTS.md README.md .claude/
+git add docs/ specs/ .ai/ .sdd/ AGENTS.md README.md .claude/
 git commit -m "docs: inicializar estructura SDD"
 ```
 
@@ -266,7 +216,7 @@ En `AGENTS.md` documentar:
 - Componentes de acceso a datos (IBX, FireDAC, dbExpress, ADO)
 - Componentes de terceros relevantes (DevExpress, FastReport, etc.)
 - Cómo se despliega (exe standalone, instalador, BPL compartidos)
-- Relación con la BD: conexión directa, via stored procedures, ambas
+- Relación con la BD: conexión directa, vía stored procedures, ambas
 
 En `docs/conventions/naming.md`:
 - Convención de nombres de units, forms, data modules
@@ -288,17 +238,19 @@ Siempre documentar en `AGENTS.md`:
 
 Antes de crear la primera spec, verificar:
 
+- [ ] Este repo y `JKMate-Knowledge` están clonados como hermanos y hay un `.code-workspace` que abre ambos
 - [ ] `AGENTS.md` existe en la raíz con todas las secciones
 - [ ] `docs/architecture/overview.md` describe la arquitectura real del proyecto (o la planeada, si es un repo nuevo vacío)
 - [ ] `docs/conventions/naming.md` documenta las convenciones vigentes
-- [ ] `specs/template/spec-template.md` existe con todas las secciones estándar
+- [ ] `specs/template/spec-template.md` existe y es copia literal de `spec-template.md` del hub
 - [ ] `.ai/context.md` existe y tiene menos de 100 líneas
 - [ ] `README.md` existe, es correcto y está actualizado
 - [ ] `docs/INDEX.md` existe y referencia todo lo creado en `docs/` (y las specs de `specs/`, si ya hay alguna)
 - [ ] `docs/CHANGELOG.md` existe, con al menos la entrada inicial de alta de la estructura SDD
-- [ ] Si el proyecto usa Claude Code, `.claude/commands/spec.md`, `.claude/commands/work.md` y `.claude/commands/roadmap.md` existen y no les quedan placeholders (`{{...}}`) sin resolver en `spec.md`/`work.md`
+- [ ] `.sdd/vars.md` existe, con `RESTRICCIONES_PROYECTO` y `TESTING_FRAMEWORK` sin dejar vacíos del todo
+- [ ] Si el proyecto usa Claude Code: `.claude/commands/spec.md`, `work.md` y `roadmap.md` existen, generados por `render-commands.ps1`, sin placeholders `{{...}}` sin resolver
 - [ ] Si el repo empezó vacío (Opción B), no quedan secciones críticas sin resolver marcadas como "Pendiente de definir"
 - [ ] Todo commiteado en `main`
 
 Cuando el checklist esté completo, el repositorio está listo para SDD.
-Para crear la primera spec, usá el comando `/spec` de Claude Code (instalado en el Paso 9 / Fase 8), ver [comandos-template/spec.md](comandos-template/spec.md).
+Para crear la primera spec, usá el comando `/spec` de Claude Code, ver [comandos-template/spec.md](comandos-template/spec.md).

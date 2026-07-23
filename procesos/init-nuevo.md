@@ -194,41 +194,11 @@ specs/
 .ai/
     prompts/
 
+.sdd/
+
 Crear carpetas faltantes.
 
-Crear specs/template/spec-template.md con las siguientes secciones en orden (mismo formato que usan el resto de los repos, ver [repo-init.md](repo-init.md)):
-
-```
-**Estado:** Borrador | En revisión | Aprobado | Completado
-**Fecha:** YYYY-MM-DD
-**Autor:** Nombre
-
-## Contexto
-## Objetivo
-## Alcance
-| Incluido | Excluido |
-## Requerimientos funcionales
-| ID    | Descripción |
-| RF-01 | ...         |
-## Restricciones
-| ID   | Descripción |
-| R-01 | ...         |
-## Casos de error
-| ID    | Descripción | Respuesta esperada |
-| CE-01 | ...         | ...                |
-## Flujo de usuario
-## Esquema de datos
-*(solo si hay cambios en BD)*
-## Componentes involucrados
-| Componente | Tipo | Cambio requerido |
-## Tests esperados
-| ID   | Descripción |
-| T-01 | ...         |
-## Preguntas abiertas
-- [ ] ...
-## Historia de cambios
-| Fecha | Cambio |
-```
+Copiar tal cual el contenido de [`JKMate-Knowledge/procesos/spec-template.md`](spec-template.md) a `specs/template/spec-template.md` de este repositorio (mismo archivo que usan el resto de los repos — ver [repo-init.md](repo-init.md)). No redefinir la estructura acá.
 
 ---
 
@@ -248,17 +218,35 @@ Historial cronológico de alto nivel, todavía vacío o con una única entrada i
 
 ---
 
-# Fase 8: Instalar comandos de Claude Code
+# Fase 8: Generar .sdd/vars.md y renderizar comandos
 
-Si en la entrevista se determinó que el proyecto va a usar Claude Code (o el usuario lo confirma en este punto), copiar los comandos genéricos de [comandos-template/](comandos-template/) (`spec.md`, `work.md` y `roadmap.md`) a `.claude/commands/` de este repositorio.
+Si en la entrevista se determinó que el proyecto va a usar Claude Code (o el usuario lo confirma en este punto):
 
-`spec.md` y `work.md` tienen placeholders que hay que resolver con lo relevado en la entrevista (Fase 0). `roadmap.md` no tiene placeholders — se copia tal cual, sin adaptar.
+1. Crear `.sdd/vars.md` en la raíz del repo con lo relevado en la entrevista (Fase 0), usando como modelo [`vars-template.md`](vars-template.md) del hub:
 
-- `{{RESTRICCIONES_PROYECTO}}` → reemplazar por las restricciones del Bloque 5. Si todavía no hay ninguna definida, dejar una lista mínima con lo que sí se sabe (ej. "Dapper obligatorio, no EF" si se referenció una convención) y aclarar que se irá completando.
-- `{{TESTING_FRAMEWORK}}` → según la estrategia de testing del Bloque 5; si el usuario respondió "ninguna definida todavía", agregar una aclaración para no proponer un framework hasta que se decida.
-- `{{PLAN_POR_FASES}}` y `{{ARGUMENT_HINT_FASE}}` → si el proyecto va a tener un plan de trabajo por fases (poco común en un repo recién creado, pero puede pasar si ya existe un roadmap), agregar el párrafo que distingue "número de fase" de "funcionalidad nueva" y sumar `, o número de fase de <archivo-del-plan>` al `argument-hint`. Si no aplica, eliminar ambos placeholders.
+   ```markdown
+   ## RESTRICCIONES_PROYECTO
+   - <restricciones del Bloque 5; si todavía no hay ninguna definida, dejar una lista mínima con lo que sí se sabe — ej. "Dapper obligatorio, no EF" si se referenció una convención — y aclarar que se irá completando>
 
-Si el proyecto no va a usar Claude Code, omitir esta fase y aclararlo en el resumen final (Fase 9). Si en la entrevista el usuario mencionó un plan por fases, sugerir correr `/roadmap` para volcarlo a `docs/roadmap.md` una vez instalados los comandos.
+   ## TESTING_FRAMEWORK
+   <estrategia del Bloque 5; si el usuario respondió "ninguna definida todavía", escribirlo así explícitamente, no dejarlo vacío>
+
+   ## PLAN_POR_FASES
+   <vacío salvo que el proyecto ya tenga un roadmap por fases>
+
+   ## ARGUMENT_HINT_FASE
+   <vacío salvo que aplique lo anterior>
+   ```
+
+2. Si `JKMate-Knowledge` está disponible como carpeta hermana (ver [`workspace-guide.md`](workspace-guide.md)), correr desde la raíz del proyecto:
+
+   ```powershell
+   ..\JKMate-Knowledge\procesos\render-commands.ps1 -Proyecto .
+   ```
+
+3. Verificar que no queden placeholders `{{...}}` sin resolver en `.claude/commands/`.
+
+Si el proyecto no va a usar Claude Code, omitir esta fase y aclararlo en el resumen final (Fase 9). Si en la entrevista el usuario mencionó un plan por fases, sugerir correr `/roadmap` para volcarlo a `docs/roadmap.md` una vez renderizados los comandos.
 
 ---
 

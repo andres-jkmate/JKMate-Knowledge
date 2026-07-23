@@ -14,6 +14,8 @@ Lee:
 - `specs/$ARGUMENTS/spec.md`
 - `specs/$ARGUMENTS/tasks.md`
 
+Hacé las preguntas abiertas que contenga la spec (sección "Preguntas abiertas") antes de empezar a implementar. No asumas una respuesta para lo que quedó marcado como pendiente.
+
 Implementa las tareas de `tasks.md` en orden (`TASK-01`, `TASK-02`...):
 
 1. Completá cada tarea antes de pasar a la siguiente; marcala como `✅` al terminarla.

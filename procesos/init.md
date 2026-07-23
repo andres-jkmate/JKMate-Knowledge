@@ -34,7 +34,7 @@ docs/architecture/
 
 Generar:
 
-- overview.md que descibra:
+- overview.md que describa:
   Objetivo de la aplicación.
   Estructura general.
   Flujo de datos.
@@ -66,9 +66,11 @@ Detectar decisiones arquitectónicas importantes.
 
 Generar ADRs con formato:
 
+```
 # Contexto
 # Decisión
 # Consecuencias
+```
 
 Marcar como "Inferida" cualquier decisión no evidente.
 
@@ -88,6 +90,7 @@ Para cada módulo generar un archivo:
 
 Incluir:
 
+```
 # Propósito
 # Casos de uso
 # Pantallas (si existen)
@@ -95,8 +98,11 @@ Incluir:
 # Endpoints (si existen)
 # Reglas de negocio
 # Dependencias (si existen)
+```
 
 Documentar el comportamiento observable.
+
+---
 
 # Fase 5: README
 
@@ -151,41 +157,11 @@ specs/
 .ai/
     prompts/
 
+.sdd/
+
 Crear carpetas faltantes.
 
-Crear specs/template/spec-template.md con las siguientes secciones en orden:
-
-```
-**Estado:** Borrador | En revisión | Aprobado | Completado
-**Fecha:** YYYY-MM-DD
-**Autor:** Nombre
-
-## Contexto
-## Objetivo
-## Alcance
-| Incluido | Excluido |
-## Requerimientos funcionales
-| ID    | Descripción |
-| RF-01 | ...         |
-## Restricciones
-| ID   | Descripción |
-| R-01 | ...         |
-## Casos de error
-| ID    | Descripción | Respuesta esperada |
-| CE-01 | ...         | ...                |
-## Flujo de usuario
-## Esquema de datos
-*(solo si hay cambios en BD)*
-## Componentes involucrados
-| Componente | Tipo | Cambio requerido |
-## Tests esperados
-| ID   | Descripción |
-| T-01 | ...         |
-## Preguntas abiertas
-- [ ] ...
-## Historia de cambios
-| Fecha | Cambio |
-```
+Copiar tal cual el contenido de [`JKMate-Knowledge/procesos/spec-template.md`](spec-template.md) a `specs/template/spec-template.md` de este repositorio. No redefinir la estructura de la spec acá: si algo de esa plantilla no se ajusta bien a este proyecto, la forma correcta de resolverlo es editar `spec-template.md` en el hub (afecta a todos los proyectos por igual) o documentar la excepción puntual en `docs/conventions/` — nunca reescribir la copia local por separado, porque eso es exactamente la duplicación que queremos evitar.
 
 ---
 
@@ -195,29 +171,51 @@ Crear:
 
 docs/INDEX.md
 
-Tabla de navegación con una fila por documento ya generado en las Fases 2 a 4 (`docs/architecture/`, `docs/decisions/` con su estado, `docs/features/`, `docs/conventions/`) más una sección de `specs/` (vacía todavía, se completa a medida que se creen specs con el comando `/spec` — ver [comandos-template/spec.md](comandos-template/spec.md)). Objetivo: que un agente pueda decidir qué documento abrir sin tener que leer todos los archivos de `docs/` y `specs/` primero.
+Tabla de navegación con una fila por documento ya generado en las Fases 2 a 4 (`docs/architecture/`, `docs/decisions/` con su estado, `docs/features/`, `docs/conventions/`) más una sección de `specs/` (vacía todavía, se completa a medida que se creen specs con el comando `/spec` — ver [`comandos-template/spec.md`](comandos-template/spec.md)). Objetivo: que un agente pueda decidir qué documento abrir sin tener que leer todos los archivos de `docs/` y `specs/` primero.
 
 Crear:
 
 docs/CHANGELOG.md
 
-Historial cronológico de alto nivel. Para un repo existente, una única entrada inicial ("Alta de estructura SDD", fecha de hoy) alcanza — no reconstruir el historial previo del proyecto si no está documentado en ningún lado. Este archivo es el que absorbe, de acá en adelante, el detalle narrativo de cada spec cerrada — así `AGENTS.md` ("Estado de implementación actual") y `.ai/context.md` ("Estado actual") pueden quedar cortos (2-4 líneas: estado global + link a este changelog) en vez de ir acumulando un párrafo por fase, que es lo que los infla con el tiempo.
+Historial cronológico de alto nivel. Para un repo existente, una única entrada inicial ("Alta de estructura SDD", fecha de hoy) alcanza — no reconstruir el historial previo del proyecto si no está documentado en ningún lado. Este archivo es el que absorbe, de acá en adelante, el detalle narrativo de cada spec cerrada — así `AGENTS.md` ("Estado de implementación actual") y `.ai/context.md` ("Estado actual") pueden quedar cortos (2-4 líneas: estado global + link a este changelog) en vez de ir acumulando un párrafo por fase.
 
-Si alguna de las dos secciones de estado ya tiene contenido detallado de fases previas (poco probable en Fase 1 de un `init.md` recién corrido, pero puede pasar si se re-ejecuta este proceso sobre un repo que ya tenía documentación), migrar ese detalle a `docs/CHANGELOG.md` y dejar solo el resumen corto en `AGENTS.md`/`.ai/context.md`.
+Si alguna de las dos secciones de estado ya tiene contenido detallado de fases previas, migrar ese detalle a `docs/CHANGELOG.md` y dejar solo el resumen corto en `AGENTS.md`/`.ai/context.md`.
 
 ---
 
-# Fase 8: Instalar comandos de Claude Code
+# Fase 8: Generar .sdd/vars.md y renderizar comandos
 
-Copiar los comandos genéricos de [comandos-template/](comandos-template/) (`spec.md`, `work.md` y `roadmap.md`) a `.claude/commands/` de este repositorio.
+Si el proyecto va a usar Claude Code, no copiar ni editar archivos de `.claude/commands/` a mano. En su lugar:
 
-`spec.md` y `work.md` tienen placeholders que hay que resolver con información real de este proyecto, relevada en las fases anteriores. `roadmap.md` no tiene placeholders — se copia tal cual, sin adaptar.
+1. Crear `.sdd/vars.md` en la raíz del repo con los valores relevados en las fases anteriores. Usar como modelo [`vars-template.md`](vars-template.md) del hub. Formato:
 
-- `{{RESTRICCIONES_PROYECTO}}` → reemplazar por la lista real de restricciones documentada en `AGENTS.md` (Fase 1), en el mismo formato que usan `spec.md`/`work.md` de otros proyectos (lista con justificación breve si aplica).
-- `{{TESTING_FRAMEWORK}}` → si el proyecto no tiene testing automatizado (ver "Estrategia de testing" en `AGENTS.md`), agregar una aclaración para no proponer un framework que no se usa (ej. "No hay framework de testing automatizado en este proyecto, no proponer xUnit/NUnit/Jest salvo indicación explícita"); si sí lo tiene, dejar vacío o mencionar el framework real.
-- `{{PLAN_POR_FASES}}` y `{{ARGUMENT_HINT_FASE}}` → si el proyecto tiene un plan de trabajo por fases (ej. `docs/migration-plan.md` o un roadmap similar detectado en el código/documentación), agregar un párrafo que explique cómo distinguir "número de fase del plan" de "funcionalidad nueva fuera del plan", y sumar `, o número de fase de <archivo-del-plan>` al `argument-hint`. Si no existe un plan por fases, eliminar ambos placeholders y su mención (dejar el comando enfocado solo en funcionalidades nuevas).
+   ```markdown
+   ## RESTRICCIONES_PROYECTO
+   - <restricción 1, con justificación breve si aplica>
+   - <restricción 2>
 
-Si el repositorio no usa Claude Code (no hay evidencia de `.claude/` ni se puede confirmar con el usuario), omitir esta fase y aclararlo en el resumen final. Si el repositorio ya tiene un plan por fases detectado (o el usuario confirma que lo va a tener), sugerir correr `/roadmap` para volcarlo a `docs/roadmap.md` una vez instalados los comandos.
+   ## TESTING_FRAMEWORK
+   <framework real usado en el proyecto>
+
+   ## PLAN_POR_FASES
+   <vacío si no hay un plan por fases documentado — se elimina el bloque entero al renderizar>
+
+   ## ARGUMENT_HINT_FASE
+   <vacío si no aplica>
+   ```
+
+   - `RESTRICCIONES_PROYECTO` y `TESTING_FRAMEWORK` **nunca se dejan vacíos del todo**: si no hay nada real que decir (ej. no hay testing automatizado), escribirlo explícitamente — "Sin framework de testing automatizado. No proponer xUnit/NUnit/Jest salvo indicación explícita." — para que el comando `/spec` no asuma algo que no existe.
+   - `PLAN_POR_FASES` y `ARGUMENT_HINT_FASE` sí pueden quedar vacíos: el render los borra junto con el texto que los rodea.
+
+2. Si `JKMate-Knowledge` está disponible como carpeta hermana de este repo (ver [`workspace-guide.md`](workspace-guide.md)), correr desde la raíz del proyecto:
+
+   ```powershell
+   ..\JKMate-Knowledge\procesos\render-commands.ps1 -Proyecto .
+   ```
+
+3. Verificar que `.claude/commands/spec.md`, `work.md` y `roadmap.md` se generaron sin placeholders `{{...}}` sin resolver — el script avisa por consola si queda alguno.
+
+Si el proyecto no va a usar Claude Code, o `JKMate-Knowledge` todavía no está clonado como hermano, omitir esta fase y aclararlo en el resumen final (Fase 9). El `.sdd/vars.md` se puede crear igual, para correr el render más adelante.
 
 ---
 

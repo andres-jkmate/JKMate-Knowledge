@@ -49,7 +49,7 @@ Usá como referencia estructural `specs/template/spec-template.md`. Secciones es
 8. **Flujo de usuario** — happy path y alternativas relevantes
 9. **Esquema de datos** — solo si hay cambios en BD, omitir si no aplica
 10. **Componentes involucrados** — tabla componente / tipo / cambio requerido
-11. **Tests esperados** (`T-01`, `T-02`...) — criterios de aceptación verificables{{TESTING_FRAMEWORK}}
+11. **Tests esperados** (`T-01`, `T-02`...) — criterios de aceptación verificables {{TESTING_FRAMEWORK}}
 12. **Preguntas abiertas** — checkboxes `- [ ]` para lo que falta decidir
 13. **Historia de cambios** — tabla fecha / cambio
 
