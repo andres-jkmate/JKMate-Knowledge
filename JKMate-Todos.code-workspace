@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{ "path": ".", "name": "📚 JKMate-Knowledge" },
+		{ "path": "../FirebirdMigraciones", "name": "📦 FirebirdMigraciones" },
+		{ "path": "../Jk4Angular", "name": "📦 Jk4Angular" },
+		{ "path": "../EstrategiasMigracion", "name": "📦 EstrategiasMigracion" },
+		{ "path": "../servicioNotificaciones", "name": "📦 servicioNotificaciones" }
+	],
+	"settings": {
+		"files.exclude": {
+			"**/.git": true,
+			"**/bin": true,
+			"**/obj": true,
+			"**/node_modules": true
+		}
+	}
+}
