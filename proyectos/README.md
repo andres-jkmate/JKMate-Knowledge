@@ -14,7 +14,7 @@ Comparten del hub: metodología + convenciones + `business-rules`.
 | Programación de SP Firebird | [`procedure-factory`](https://github.com/andres-jkmate/procedure-factory) | 🕐 Repo existe, aún no clonado localmente — sin relevar |
 | Servidor webapi .NET Core | 🕐 Planificado / repo real pendiente de confirmar | — |
 | Servidor frontend .NET Core | [`Solucion_JK3_BS5`](https://github.com/jonnathangJKMT/Solucion_JK3_BS5) | 🕐 Repo existe, aún no clonado localmente — sin relevar |
-| Sistema ERP low-code | 🕐 Planificado, sin repo aún | — |
+| Sistema ERP low-code | `Jk3` (clonado localmente) | 🟡 `AGENTS.md` + `.claude/commands/` baqueados a mano — falta migrar a `.sdd/vars.md` (ver `migrar-a-sync.md`) |
 | Futura app ERP Angular/NX | `Jk4Angular` | 🟡 `AGENTS.md` + `.claude/commands/` (baqueados a mano) — falta migrar a `.sdd/vars.md` |
 
 ## Migraciones y tooling
@@ -33,7 +33,7 @@ Punto de origen de los `BIZ-ID` que cruzan specs de varios repos.
 
 | Repo | Estado | Adopción SDD |
 |---|---|---|
-| Documentación de tickets → requerimientos | 🕐 Planificado, sin repo aún | — |
+| Documentación de tickets → requerimientos | `Intake` (creado 2026-07-24) | ✅ Estructura SDD completa + `.sdd/vars.md` + `docs/catalogo-repos.md` |
 
 ## Leyenda de adopción SDD
 
