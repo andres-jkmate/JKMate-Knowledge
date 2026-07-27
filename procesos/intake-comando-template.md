@@ -33,7 +33,7 @@ Contrastar el texto del ticket contra las señales de `docs/catalogo-repos.md`:
 2. Si el texto contiene una señal específica pero esa fila no tiene responsable cargado (columna vacía o "Completar con nombre real"), preguntar solo el responsable antes de continuar.
 3. **Si el texto no coincide con ninguna señal específica** (cae en el default), este es exactamente el caso en el que el catálogo todavía no cubre este tipo de ticket — preguntarle al operador, antes de asumir:
    - "¿A qué repo corresponde este ticket?" (mostrar el default como sugerencia, ej. "por defecto sería JK3 — ¿corresponde, o es otro repo?"). El repo destino sí necesita una respuesta concreta, porque el ticket tiene que derivarse a alguno — no vale dejarlo sin definir.
-   - "¿Quién sería el responsable sugerido, si lo sabés?" — acá **sí** es válido responder "no sé" / "no identificado": no bloquea, queda "a determinar en `/requerimiento`".
+   - "¿Quién sería el responsable sugerido, si lo sabés?" — acá **sí** es válido responder "no sé" / "no identificado": no bloquea, queda "a determinar durante el análisis en el repo destino".
 4. Un ticket puede tener más de un repo destino si el pedido cruza claramente ambos mundos (ej. un dato que vive en JK3 dispara una notificación en otro repo) — repetir los puntos 1-3 por cada repo candidato.
 5. **Si hay ambigüedad entre repos candidatos** — el texto podría aplicar a más de uno sin que quede claro cuál — preguntar cuál corresponde antes de decidir. No asumir para no derivar el análisis al repo equivocado.
 
@@ -57,13 +57,13 @@ Crear `docs/tickets/BIZ-<numero>.md`:
 
 ## Instrucciones de derivación
 
-<Por cada repo destino: "En <repo>, correr /requerimiento con este mismo texto, usando BIZ-<numero> como identificador.">
+<Por cada repo destino: "En <repo>, analizar este ticket usando BIZ-<numero> como identificador (en JK3, correr /requerimiento con este mismo texto; en el resto, analizarlo directamente contra el código).">
 
 ## Estado por repo
 
 | Repo | Responsable(s) sugerido(s) | Estado | Documento generado |
 |---|---|---|---|
-| <repo> | <Dev X, Dev Y, o "A determinar en /requerimiento"> | Pendiente | — |
+| <repo> | <Dev X, Dev Y, o "A determinar durante el análisis"> | Pendiente | — |
 ```
 
 Agregar una fila en `docs/tickets/INDEX.md` (crearlo si no existe, con columnas `BIZ-ID | Título | Repo(s) | Estado | Fecha`).
@@ -79,7 +79,7 @@ Si el operador no confirma agregar la fila, no tocar `docs/catalogo-repos.md` �
 
 ## Restricciones
 
-- No correr `/requerimiento` ni ningún otro comando en otro repo — este comando no cruza repositorios. Solo decide y deja instrucciones explícitas para que una persona las ejecute donde corresponda.
+- No correr `/requerimiento` (JK3) ni ningún otro comando o análisis en otro repo — este comando no cruza repositorios. Solo decide y deja instrucciones explícitas para que una persona las ejecute donde corresponda.
 - No inventar una señal de `docs/catalogo-repos.md` que no esté ahí — ni de repo ni de responsable. Si el catálogo no cubre el caso, preguntar y sugerir agregar la señal nueva al catálogo (no aplicar el cambio al catálogo sin confirmar).
 - El responsable sugerido es una ayuda para asignar más rápido, no una asignación firme: no tratarlo como obligación de que esa persona (y solo esa persona) resuelva el ticket.
 - Este repo no contiene código de producto: no proponer cambios de código acá, ni analizar as-is/to-be — eso vive en el repo destino.

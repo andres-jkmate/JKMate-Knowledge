@@ -7,9 +7,9 @@ Lee:
 
 - `AGENTS.md`
 - `.ai/context.md`
-- `docs/INDEX.md` (si existe) — para ubicar la fila de esta spec y actualizarla al finalizar
+- `docs/INDEX.md` (si existe) — para ubicar la fila de esta spec y actualizarla al finalizar; usalo también para identificar qué ADRs/convenciones son relevantes antes de abrirlas completas
 - `docs/roadmap.md` (si existe) — si esta spec resuelve una fase, para actualizar su estado al finalizar
-- `docs/decisions/*` (para no contradecir decisiones ya tomadas)
+- `docs/decisions/*` — solo los ADRs que `docs/INDEX.md` (o la propia spec, sección Restricciones) señale como relacionados al dominio de esta tarea; si no hay forma de filtrar, abrí todos
 - `docs/conventions/naming.md` y `docs/conventions/patterns.md` (si existen)
 - `specs/$ARGUMENTS/spec.md`
 - `specs/$ARGUMENTS/tasks.md`
@@ -21,6 +21,8 @@ Implementa las tareas de `tasks.md` en orden (`TASK-01`, `TASK-02`...):
 1. Completá cada tarea antes de pasar a la siguiente; marcala como `✅` al terminarla.
 2. La fase de Validación requiere que todas las tareas de Implementación estén completas.
 3. La fase de Documentación es la última: no la saltees ni la adelantes.
+4. Para relevar archivos o código puntual, usá `Read`/`Grep` directo. Reservá subagentes (`Explore`, `general-purpose`) solo para exploración abierta del codebase sin un archivo objetivo claro — no para tareas donde ya sabés qué archivo abrir.
+5. Si `tasks.md` tiene muchas tareas o abarca varias fases largas, considerá cerrar la sesión (o `/compact`) entre fases — por ejemplo, al terminar Implementación y antes de arrancar Validación — en vez de correr todo en una sola sesión continua.
 
 Restricciones:
 
@@ -37,3 +39,5 @@ Al finalizar:
 5. Si esta spec resuelve una fase de `docs/roadmap.md`, actualizá el estado mostrado entre paréntesis en el campo `Spec:` de esa fase (ej. de `Borrador` a `Completado`) — no toques ningún otro contenido de la fase.
 6. Actualizá `.ai/context.md` ("Estado actual") y `AGENTS.md` ("Estado de implementación actual") si la tarea de documentación no lo hizo ya — mantené estas dos secciones **cortas** (2-4 líneas: estado global vigente + link a `docs/CHANGELOG.md`). El detalle narrativo de esta spec va en el changelog (paso 4), no acá: repetirlo en los tres archivos es lo que los va infestando con el tiempo.
 7. Sugiere próximos pasos.
+
+**Antes de correr este comando:** si venís de otra tarea en la misma sesión (por ejemplo, de crear la spec con `/spec` en la misma corrida), abrí una sesión nueva (o `/clear`) — este comando implementa una spec puntual y no necesita el historial de cómo se redactó.

@@ -153,20 +153,20 @@ Si el README no existe o es insuficiente, incluir:
 
 ### Paso 9: Generar .sdd/vars.md y renderizar comandos (si el proyecto usa Claude Code)
 
-No copiar ni editar a mano ningún archivo de [comandos-template/](comandos-template/) (`spec.md`, `work.md`, `roadmap.md`, `describir.md`, `requerimiento.md`). En su lugar:
+No copiar ni editar a mano ningún archivo de [comandos-template/](comandos-template/) (`spec.md`, `work.md`, `roadmap.md`). En su lugar:
 
-1. Crear `.sdd/vars.md` en la raíz de este repositorio a partir de [`vars-template.md`](vars-template.md), completando `RESTRICCIONES_PROYECTO`, `TESTING_FRAMEWORK`, `ESTRUCTURA_MODULO`, `ARCHIVOS_FUENTE` y `TIPO_COMPONENTE_BACKEND` con información real del proyecto (nunca dejarlos vacíos del todo — si no aplica algo, decirlo explícitamente), `RESTRICCIONES_SOLO_LECTURA` si el repo tiene artefactos generados que no se editan a mano, y `PLAN_POR_FASES`/`ARGUMENT_HINT_FASE` solo si el proyecto tiene un plan de trabajo por fases.
+1. Crear `.sdd/vars.md` en la raíz de este repositorio a partir de [`vars-template.md`](vars-template.md), completando `RESTRICCIONES_PROYECTO` y `TESTING_FRAMEWORK` con información real del proyecto (nunca dejarlos vacíos del todo — si no aplica algo, decirlo explícitamente), y `PLAN_POR_FASES`/`ARGUMENT_HINT_FASE` solo si el proyecto tiene un plan de trabajo por fases.
 2. Correr, desde la raíz de este repositorio:
 
    ```powershell
    ..\JKMate-Knowledge\procesos\render-commands.ps1 -Proyecto .
    ```
 
-3. Confirmar que `.claude/commands/spec.md`, `work.md`, `roadmap.md`, `describir.md` y `requerimiento.md` quedaron sin placeholders `{{...}}` sin resolver.
+3. Confirmar que `.claude/commands/spec.md`, `work.md` y `roadmap.md` quedaron sin placeholders `{{...}}` sin resolver.
 
 Si el proyecto ya tiene un plan por fases, sugerir correr `/roadmap` para volcarlo a `docs/roadmap.md` una vez renderizados los comandos.
 
-Ver [`intake-tickets.md`](intake-tickets.md) para cómo `describir`/`requerimiento` se integran al tratamiento de tickets de cliente, y qué repo destino les corresponde a los tickets que toquen este proyecto.
+Ver [`intake-tickets.md`](intake-tickets.md) para cómo se integra este proyecto al tratamiento de tickets de cliente, si aplica (`/describir`/`/requerimiento` son comandos propios de JK3, no generados acá).
 
 ### Paso 10: Commit inicial
 
@@ -243,7 +243,7 @@ Diferencias respecto de un repo satélite normal:
 - `AGENTS.md` debe dejar explícito que este repo no propone ni implementa cambios de código — solo decide a qué repo(s) deriva cada ticket.
 - Además de la estructura estándar, crear `docs/tickets/INDEX.md` (tabla maestra de tickets, inicialmente vacía) y `docs/catalogo-repos.md`, copiado tal cual desde [`catalogo-repos-template.md`](catalogo-repos-template.md).
 - El único comando de este repo es `/intake`, copiado tal cual desde [`intake-comando-template.md`](intake-comando-template.md) a `.claude/commands/intake.md` — **no** pasa por `render-commands.ps1` (no tiene placeholders que resolver; ver la explicación en `intake-tickets.md`).
-- En `.sdd/vars.md`: `RESTRICCIONES_PROYECTO` = algo como "este repo no contiene código de producto, no proponer cambios de código"; `TESTING_FRAMEWORK` = "no aplica"; `ESTRUCTURA_MODULO`/`ARCHIVOS_FUENTE`/`TIPO_COMPONENTE_BACKEND` = "no aplica — este repo no tiene módulos de producto" (igual se completan `spec.md`/`work.md`/`roadmap.md` si este repo llegara a necesitar specs propias, ej. para evolucionar el propio flujo de intake).
+- En `.sdd/vars.md`: `RESTRICCIONES_PROYECTO` = algo como "este repo no contiene código de producto, no proponer cambios de código"; `TESTING_FRAMEWORK` = "no aplica" (igual se completan `spec.md`/`work.md`/`roadmap.md` si este repo llegara a necesitar specs propias, ej. para evolucionar el propio flujo de intake).
 
 ---
 
@@ -260,8 +260,8 @@ Antes de crear la primera spec, verificar:
 - [ ] `README.md` existe, es correcto y está actualizado
 - [ ] `docs/INDEX.md` existe y referencia todo lo creado en `docs/` (y las specs de `specs/`, si ya hay alguna)
 - [ ] `docs/CHANGELOG.md` existe, con al menos la entrada inicial de alta de la estructura SDD
-- [ ] `.sdd/vars.md` existe, con `RESTRICCIONES_PROYECTO`, `TESTING_FRAMEWORK`, `ESTRUCTURA_MODULO`, `ARCHIVOS_FUENTE` y `TIPO_COMPONENTE_BACKEND` sin dejar vacíos del todo
-- [ ] Si el proyecto usa Claude Code: `.claude/commands/spec.md`, `work.md`, `roadmap.md`, `describir.md` y `requerimiento.md` existen, generados por `render-commands.ps1`, sin placeholders `{{...}}` sin resolver
+- [ ] `.sdd/vars.md` existe, con `RESTRICCIONES_PROYECTO` y `TESTING_FRAMEWORK` sin dejar vacíos del todo
+- [ ] Si el proyecto usa Claude Code: `.claude/commands/spec.md`, `work.md` y `roadmap.md` existen, generados por `render-commands.ps1`, sin placeholders `{{...}}` sin resolver
 - [ ] Si el repo empezó vacío (Opción B), no quedan secciones críticas sin resolver marcadas como "Pendiente de definir"
 - [ ] Todo commiteado en `main`
 
