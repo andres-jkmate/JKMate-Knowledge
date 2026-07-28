@@ -63,6 +63,16 @@ Dos momentos donde se resuelve, con distinta precisión:
 
 En ningún caso es una asignación obligatoria: es una sugerencia para agilizar quién lo mira primero, no una regla de que solo esa persona puede resolverlo (disponibilidad real, vacaciones, carga de trabajo, etc. la puede reemplazar). Si `Intake` no está accesible en la sesión que corre `/requerimiento` (porque no está clonado como hermano, o la sesión no lo tiene en el workspace), el campo queda como "No disponible" y no bloquea el análisis.
 
+## `/confirmar`: validar el entendimiento del pedido antes de analizarlo a fondo
+
+`/intake` decide destino, pero no valida si el operador entendió bien lo que pide el cliente. Como la mayoría de los tickets son sobre JK3, y JK3 viene documentando sus formularios en `Jk3/docs/features/*.md` (ver `flujo-specs.md`), Intake puede aprovechar esa documentación para armar una confirmación en lenguaje simple **antes** de invertir tiempo en `/requerimiento` — el operador se la manda al cliente y, si el cliente corrige algo, se ahorra un ciclo completo de análisis mal dirigido.
+
+`/confirmar <BIZ-ID>` (ver [`confirmar-comando-template.md`](confirmar-comando-template.md)) toma un ticket ya registrado por `/intake` (lee `docs/tickets/BIZ-<numero>.md`, no vuelve a pedir el texto) y, si el destino es JK3, busca en `Jk3/docs/features/` el módulo que corresponde para contrastar el pedido contra el comportamiento actual documentado. El resultado es `docs/tickets/BIZ-<numero>-confirmacion.md`, linkeado desde la ficha del ticket.
+
+Es un comando **separado** de `/intake` (no un paso final de este) porque es opcional y depende de que exista documentación de features para el módulo — hoy `Jk3/docs/features/` recién tiene un módulo cargado (`consultaDeParcelas.md`), así que en la mayoría de los casos `/confirmar` va a generar una confirmación parcial (solo con el texto del ticket, dejando explícito que no se pudo contrastar contra el formulario real) en vez de bloquear. Solo aplica a JK3 por ahora: el resto de los repos destino no tiene una carpeta de features equivalente.
+
+Esta es la primera vez que Intake **lee** contenido de otro repo. Sigue siendo una excepción acotada a la regla de "Intake no cruza repos": `/confirmar` nunca ejecuta comandos ni escribe en Jk3, solo lee `docs/features/*.md` como fuente de verdad del comportamiento actual de un formulario. Si Jk3 no está disponible como carpeta hermana en la sesión, genera la confirmación igual, con la limitación explícita.
+
 ## `/describir` y `/requerimiento` son comandos propios de JK3
 
 Viven a mano en `Jk3/.claude/commands/`, redactados en términos específicos de su arquitectura low-code (`index.html` / `events/*.js` / `schema/sp-*.sql`) — no en `comandos-template/` del hub. La mayoría de los tickets de cliente de JKMate son sobre JK3 (ver regla de default en [`catalogo-repos-template.md`](catalogo-repos-template.md)); en el resto de los repos los pedidos de cambio son casi siempre internos, no tickets de cliente, así que no se justifica generalizar estos dos comandos para todos.
