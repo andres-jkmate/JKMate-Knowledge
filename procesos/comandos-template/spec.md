@@ -64,7 +64,7 @@ Organizá tareas atómicas numeradas `TASK-01`, `TASK-02`... agrupadas en fases 
 - **Análisis** — relevamiento, investigación, verificar precondiciones
 - **Implementación** — código, SQL, configuración, migraciones
 - **Validación** — ejecutar los tests `T-##` definidos en la spec
-- **Documentación** — actualizar `docs/`, ADRs, `AGENTS.md` y `.ai/context.md` si corresponde (solo el resumen corto de estado — el detalle narrativo de por qué se hizo algo va en `docs/CHANGELOG.md`, no acá); agregar una fila para esta spec en `docs/INDEX.md` (si existe), con estado `Borrador` y un resumen de una línea; si esta spec resuelve una fase de `docs/roadmap.md`, actualizar el campo `Spec:` de esa fase con el link a `specs/<numero>-<feature>/spec.md`
+- **Documentación** — actualizar `docs/`, ADRs, `AGENTS.md` y `.ai/context.md` si corresponde (solo el resumen corto de estado — el detalle narrativo de por qué se hizo algo va en `docs/CHANGELOG.md`, no acá); agregar una fila para esta spec en `docs/INDEX.md` (si existe), con estado `Borrador` y un resumen de una línea; si esta spec resuelve una fase de `docs/roadmap.md`, actualizar el campo `Spec:` de esa fase con el link a `specs/<numero>-<feature>/spec.md`, y si el emoji de esa fase en la tabla `## Resumen` es 🔴, cambiarlo a 🟡 (ya hay spec, el trabajo arrancó); si es ⚫ (bloqueada), dejarlo así — crear la spec no resuelve la dependencia pendiente
 
 Cada tarea con estado inicial `☐` y, si aplica, archivo/namespace de destino y verificación puntual (qué debe cumplirse para darla por terminada).
 

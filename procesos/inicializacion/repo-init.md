@@ -2,7 +2,7 @@
 
 Guía para incorporar cualquier repositorio (nuevo o existente) al flujo de Spec Driven Development.
 
-Ver [flujo-specs.md](flujo-specs.md) para entender la metodología completa.
+Ver [flujo-specs.md](../flujo-specs.md) para entender la metodología completa.
 
 ---
 
@@ -10,7 +10,7 @@ Ver [flujo-specs.md](flujo-specs.md) para entender la metodología completa.
 
 Antes de cualquier otra cosa, asegurate de que este repositorio y `JKMate-Knowledge` estén clonados en la misma carpeta padre (hermanos), y abrí VS Code con un workspace multi-root que incluya ambos. Esto es lo que le permite tanto a `render-commands.ps1` como a Claude Code (con `@JKMate-Knowledge/...`) referenciar el hub sin copiarlo dentro de este repo.
 
-Ver [`workspace-guide.md`](workspace-guide.md) para la convención de carpetas y un `.code-workspace` de ejemplo.
+Ver [`workspace-guide.md`](../workspace-guide.md) para la convención de carpetas y un `.code-workspace` de ejemplo.
 
 ---
 
@@ -117,7 +117,7 @@ Si el proyecto sigue convenciones ya documentadas en JKMate-Knowledge (Firebird,
 
 ### Paso 5: Copiar la plantilla de specs
 
-Copiar tal cual [`JKMate-Knowledge/procesos/spec-template.md`](spec-template.md) a `specs/template/spec-template.md` de este repositorio. No redefinir la estructura acá — es la misma plantilla base para todos los proyectos. Si este proyecto necesita algo distinto (por ejemplo, una sección extra), la forma correcta es proponerlo como cambio a `spec-template.md` en el hub, no reescribir la copia local por separado.
+Copiar tal cual [`JKMate-Knowledge/procesos/spec-template.md`](../spec-template.md) a `specs/template/spec-template.md` de este repositorio. No redefinir la estructura acá — es la misma plantilla base para todos los proyectos. Si este proyecto necesita algo distinto (por ejemplo, una sección extra), la forma correcta es proponerlo como cambio a `spec-template.md` en el hub, no reescribir la copia local por separado.
 
 ### Paso 6: Crear .ai/context.md
 
@@ -149,13 +149,13 @@ Si el README no existe o es insuficiente, incluir:
 
 `docs/INDEX.md` — tabla de navegación con una fila por documento ya creado en los pasos 3 y 4 (`architecture/`, `decisions/` con su estado, `conventions/`) y por cada módulo de `docs/features/`, más una sección de `specs/` (vacía si todavía no hay ninguna).
 
-`docs/CHANGELOG.md` — historial cronológico de alto nivel. Alcanza con una entrada inicial ("Alta de estructura SDD", fecha de hoy) si el repo no tenía documentación previa. Este archivo va a ir absorbiendo, de acá en adelante, el detalle narrativo de cada spec cerrada (ver [comandos-template/work.md](comandos-template/work.md)) — así el "Estado actual" de `AGENTS.md` y `.ai/context.md` puede quedar corto en vez de crecer con un párrafo por spec.
+`docs/CHANGELOG.md` — historial cronológico de alto nivel. Alcanza con una entrada inicial ("Alta de estructura SDD", fecha de hoy) si el repo no tenía documentación previa. Este archivo va a ir absorbiendo, de acá en adelante, el detalle narrativo de cada spec cerrada (ver [comandos-template/work.md](../comandos-template/work.md)) — así el "Estado actual" de `AGENTS.md` y `.ai/context.md` puede quedar corto en vez de crecer con un párrafo por spec.
 
 ### Paso 9: Generar .sdd/vars.md y renderizar comandos (si el proyecto usa Claude Code)
 
-No copiar ni editar a mano ningún archivo de [comandos-template/](comandos-template/) (`spec.md`, `work.md`, `roadmap.md`). En su lugar:
+No copiar ni editar a mano ningún archivo de [comandos-template/](../comandos-template/) (`spec.md`, `work.md`, `roadmap.md`). En su lugar:
 
-1. Crear `.sdd/vars.md` en la raíz de este repositorio a partir de [`vars-template.md`](vars-template.md), completando `RESTRICCIONES_PROYECTO` y `TESTING_FRAMEWORK` con información real del proyecto (nunca dejarlos vacíos del todo — si no aplica algo, decirlo explícitamente), y `PLAN_POR_FASES`/`ARGUMENT_HINT_FASE` solo si el proyecto tiene un plan de trabajo por fases.
+1. Crear `.sdd/vars.md` en la raíz de este repositorio a partir de [`vars-template.md`](../vars-template.md), completando `RESTRICCIONES_PROYECTO` y `TESTING_FRAMEWORK` con información real del proyecto (nunca dejarlos vacíos del todo — si no aplica algo, decirlo explícitamente), y `PLAN_POR_FASES`/`ARGUMENT_HINT_FASE` solo si el proyecto tiene un plan de trabajo por fases.
 2. Correr, desde la raíz de este repositorio:
 
    ```powershell
@@ -165,8 +165,6 @@ No copiar ni editar a mano ningún archivo de [comandos-template/](comandos-temp
 3. Confirmar que `.claude/commands/spec.md`, `work.md` y `roadmap.md` quedaron sin placeholders `{{...}}` sin resolver.
 
 Si el proyecto ya tiene un plan por fases, sugerir correr `/roadmap` para volcarlo a `docs/roadmap.md` una vez renderizados los comandos.
-
-Ver [`intake-tickets.md`](intake-tickets.md) para cómo se integra este proyecto al tratamiento de tickets de cliente, si aplica (`/describir`/`/requerimiento` son comandos propios de JK3, no generados acá).
 
 ### Paso 10: Commit inicial
 
@@ -234,17 +232,6 @@ Siempre documentar en `AGENTS.md`:
 - Restricciones DDL específicas (Firebird no tiene DDL transaccional completo)
 - Si existe un trigger DDL de auditoría, describirlo como restricción crítica
 
-### Repo Intake (punto de entrada de tickets)
-
-Caso especial: no contiene código de producto, solo triage y trazabilidad de tickets. Ver [`intake-tickets.md`](intake-tickets.md) para el diseño completo antes de crear este repo.
-
-Diferencias respecto de un repo satélite normal:
-
-- `AGENTS.md` debe dejar explícito que este repo no propone ni implementa cambios de código — solo decide a qué repo(s) deriva cada ticket.
-- Además de la estructura estándar, crear `docs/tickets/INDEX.md` (tabla maestra de tickets, inicialmente vacía) y `docs/catalogo-repos.md`, copiado tal cual desde [`catalogo-repos-template.md`](catalogo-repos-template.md).
-- El único comando de este repo es `/intake`, copiado tal cual desde [`intake-comando-template.md`](intake-comando-template.md) a `.claude/commands/intake.md` — **no** pasa por `render-commands.ps1` (no tiene placeholders que resolver; ver la explicación en `intake-tickets.md`).
-- En `.sdd/vars.md`: `RESTRICCIONES_PROYECTO` = algo como "este repo no contiene código de producto, no proponer cambios de código"; `TESTING_FRAMEWORK` = "no aplica" (igual se completan `spec.md`/`work.md`/`roadmap.md` si este repo llegara a necesitar specs propias, ej. para evolucionar el propio flujo de intake).
-
 ---
 
 ## Checklist de validación
@@ -266,4 +253,4 @@ Antes de crear la primera spec, verificar:
 - [ ] Todo commiteado en `main`
 
 Cuando el checklist esté completo, el repositorio está listo para SDD.
-Para crear la primera spec, usá el comando `/spec` de Claude Code, ver [comandos-template/spec.md](comandos-template/spec.md).
+Para crear la primera spec, usá el comando `/spec` de Claude Code, ver [comandos-template/spec.md](../comandos-template/spec.md).

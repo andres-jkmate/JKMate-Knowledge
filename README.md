@@ -12,15 +12,15 @@ Fuente de verdad para todos los productos y equipos de JKMate. Este repositorio 
 | [`firebird/`](firebird/convenciones.md) | Convenciones Firebird 3.5: naming de SPs y tablas, tipos de datos, documentación obligatoria |
 | [`netcore/`](netcore/convenciones.md) | Convenciones .NET Core: naming, async, logging (Serilog), inyección de dependencias, `BackgroundService` |
 | [`ide-jk3/`](ide-jk3/convenciones.md) | Convenciones del IDE/plataforma JK3 |
-| [`procesos/`](procesos/flujo-specs.md) | Metodología SDD completa: flujo de specs, [flujo de tickets → requerimientos](procesos/intake-tickets.md), plantilla canónica, comandos de Claude Code, script de sincronización, [roadmap de mejoras al propio proceso](procesos/roadmap.md) |
+| [`procesos/`](procesos/flujo-specs.md) | Metodología SDD completa: flujo de specs, plantilla canónica, comandos de Claude Code, script de sincronización, [roadmap de mejoras al propio proceso](procesos/roadmap.md) |
 
 ## Cómo inicializar o actualizar un proyecto
 
-Guía completa en [`procesos/repo-init.md`](procesos/repo-init.md). En resumen:
+Guía completa en [`procesos/inicializacion/repo-init.md`](procesos/inicializacion/repo-init.md). En resumen:
 
-- **Repo nuevo y vacío** → [`procesos/init-nuevo.md`](procesos/init-nuevo.md) (entrevista interactiva al usuario)
-- **Repo existente con código** → [`procesos/init.md`](procesos/init.md) (análisis automático del código)
-- **Repo con SDD manual (`.claude/commands/` editado a mano, sin `.sdd/vars.md`)** → [`procesos/migrar-a-sync.md`](procesos/migrar-a-sync.md) (checklist breve)
+- **Repo nuevo y vacío** → [`procesos/inicializacion/init-nuevo.md`](procesos/inicializacion/init-nuevo.md) (entrevista interactiva al usuario)
+- **Repo existente con código** → [`procesos/inicializacion/init.md`](procesos/inicializacion/init.md) (análisis automático del código)
+- **Repo con SDD manual (`.claude/commands/` editado a mano, sin `.sdd/vars.md`)** → [`procesos/inicializacion/migrar-a-sync.md`](procesos/inicializacion/migrar-a-sync.md) (checklist breve)
 
 Ambos caminos terminan generando un `.sdd/vars.md` en el proyecto y corriendo [`procesos/render-commands.ps1`](procesos/render-commands.ps1), que combina la base común (`procesos/comandos-template/`) con las particularidades de ese proyecto para producir `.claude/commands/`.
 

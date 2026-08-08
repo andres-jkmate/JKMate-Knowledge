@@ -17,7 +17,7 @@ $ARGUMENTS
 
 ## Si `docs/roadmap.md` no existe
 
-Creá el archivo con un encabezado breve (objetivo del roadmap, 2-3 líneas: qué se está planificando y por qué) y la primera o primeras fases, siguiendo el formato de abajo.
+Creá el archivo con un encabezado breve (objetivo del roadmap, 2-3 líneas: qué se está planificando y por qué), la tabla `## Resumen` (ver abajo) y la primera o primeras fases, siguiendo el formato de abajo.
 
 ## Si `docs/roadmap.md` ya existe
 
@@ -26,8 +26,41 @@ Agregá las fases nuevas **al final** del archivo, numeradas de forma correlativ
 - Insertes una fase nueva en medio del documento.
 - Renumeres una fase existente.
 - Reescribas o borres el contenido (título, ítems, dependencias) de una fase cuya spec asociada ya esté en estado `Completado` — si el pedido del usuario está relacionado con una fase ya resuelta, es una fase **nueva** que depende de esa, no una edición de la vieja.
+- Reordenes filas de la tabla `## Resumen` o cambies a mano el emoji de una fila existente — ese estado lo calculan `/spec` y `/work`, no este comando (ver "Quién actualiza cada emoji" abajo).
 
-Fases sin spec todavía (`Spec: _Pendiente de crear_`), o con spec en `Borrador`/`En revisión`/`Aprobado`, sí se pueden ajustar en redacción (título, ítems, dependencias) si el pedido lo amerita explícitamente — no están "cerradas" hasta que su spec esté `Completado`.
+Fases sin spec todavía (`Spec: _Pendiente de crear_`), o con spec en `Borrador`/`En revisión`/`Aprobado`, sí se pueden ajustar en redacción (título, ítems, dependencias) si el pedido lo amerita explícitamente — no están "cerradas" hasta que su spec esté `Completado`. Si cambiás el título de una fase, actualizá también la columna Título de su fila en `## Resumen`.
+
+## Tabla resumen (`## Resumen`)
+
+Justo debajo del encabezado del archivo, antes de la primera fase, va una tabla que permite ver el estado de todas las fases de un vistazo:
+
+```markdown
+## Resumen
+
+| Fase | Título | Estado |
+|------|--------|--------|
+| Fase 1 | <título corto> | 🔴 |
+```
+
+### Leyenda de estados
+
+| Emoji | Estado | Cuándo aplica |
+|-------|--------|----------------|
+| 🔴 | Sin iniciar | No existe spec para esta fase todavía (`Spec: _Pendiente de crear_`) |
+| ⚫ | Bloqueada | El campo `Depende de` de la fase referencia otra fase que todavía no está `Completado`, y esta fase no arrancó |
+| 🟡 | En progreso | Ya existe spec y `tasks.md`; las fases Análisis/Implementación de `tasks.md` no están 100% `✅` |
+| 🔵 | Pendiente de validar | Implementación 100% `✅`; falta correr los tests `T-##` (fase Validación de `tasks.md`) |
+| 🟠 | Documentación pendiente | Validación 100% `✅`; falta la fase Documentación de `tasks.md` |
+| 🟢 | Terminado | La spec está en estado `Completado` |
+
+### Quién actualiza cada emoji
+
+Este comando (`/roadmap`) solo agrega la fila cuando crea una fase nueva, con el emoji inicial:
+
+- ⚫ si el campo `Depende de` de la fase nueva referencia otra fase que todavía no esté `Completado`
+- 🔴 en cualquier otro caso
+
+El resto de las transiciones no las toca este comando: `/spec` pasa 🔴→🟡 al crear la spec de una fase; `/work` avanza 🟡→🔵→🟠→🟢 según el progreso de `tasks.md`, y desbloquea ⚫→🔴 las fases dependientes cuando la fase de la que dependían llega a 🟢.
 
 ## Formato de cada fase
 
@@ -61,6 +94,7 @@ Si una fase todavía no tiene spec `Completado` y el pedido del usuario (o el de
 2. Creá subsecciones `### Fase N.1`, `### Fase N.2`, etc., cada una con su propio `Depende de` / `Spec` / ítems, siguiendo el mismo formato que una fase normal.
 3. Redistribuí los ítems originales de la fase N entre las sub-fases — no los dupliques ni los dejes repetidos en la fase padre.
 4. Cualquier otra fase que ya dependía de `Fase N` pasa a depender de la sub-fase correspondiente (o de todas, si el pedido lo requiere) — actualizá esas referencias.
+5. En `## Resumen`, reemplazá la fila de `Fase N` por una fila por cada sub-fase (`Fase N.1`, `Fase N.2`...), con el mismo emoji que tenía la fase padre salvo que el nuevo `Depende de` de alguna sub-fase amerite recalcularlo (ver leyenda arriba).
 
 ## Si el pedido es ambiguo
 

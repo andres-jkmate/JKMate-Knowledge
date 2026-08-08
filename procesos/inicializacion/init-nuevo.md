@@ -139,7 +139,7 @@ Incluir, con lo que ya se sepa (el resto queda `Pendiente de definir`):
 # Dependencias (si existen)
 ```
 
-Si no hay módulos definidos todavía, dejar la carpeta creada con un `docs/features/README.md` que explique que se irá completando a medida que se aprueben specs (ver [flujo-specs.md](flujo-specs.md)).
+Si no hay módulos definidos todavía, dejar la carpeta creada con un `docs/features/README.md` que explique que se irá completando a medida que se aprueben specs (ver [flujo-specs.md](../flujo-specs.md)).
 
 ---
 
@@ -198,7 +198,7 @@ specs/
 
 Crear carpetas faltantes.
 
-Copiar tal cual el contenido de [`JKMate-Knowledge/procesos/spec-template.md`](spec-template.md) a `specs/template/spec-template.md` de este repositorio (mismo archivo que usan el resto de los repos — ver [repo-init.md](repo-init.md)). No redefinir la estructura acá.
+Copiar tal cual el contenido de [`JKMate-Knowledge/procesos/spec-template.md`](../spec-template.md) a `specs/template/spec-template.md` de este repositorio (mismo archivo que usan el resto de los repos — ver [repo-init.md](repo-init.md)). No redefinir la estructura acá.
 
 ---
 
@@ -222,7 +222,7 @@ Historial cronológico de alto nivel, todavía vacío o con una única entrada i
 
 Si en la entrevista se determinó que el proyecto va a usar Claude Code (o el usuario lo confirma en este punto):
 
-1. Crear `.sdd/vars.md` en la raíz del repo con lo relevado en la entrevista (Fase 0), usando como modelo [`vars-template.md`](vars-template.md) del hub:
+1. Crear `.sdd/vars.md` en la raíz del repo con lo relevado en la entrevista (Fase 0), usando como modelo [`vars-template.md`](../vars-template.md) del hub:
 
    ```markdown
    ## RESTRICCIONES_PROYECTO
@@ -238,7 +238,7 @@ Si en la entrevista se determinó que el proyecto va a usar Claude Code (o el us
    <vacío salvo que aplique lo anterior>
    ```
 
-2. Si `JKMate-Knowledge` está disponible como carpeta hermana (ver [`workspace-guide.md`](workspace-guide.md)), correr desde la raíz del proyecto:
+2. Si `JKMate-Knowledge` está disponible como carpeta hermana (ver [`workspace-guide.md`](../workspace-guide.md)), correr desde la raíz del proyecto:
 
    ```powershell
    ..\JKMate-Knowledge\procesos\render-commands.ps1 -Proyecto .

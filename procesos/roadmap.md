@@ -2,6 +2,18 @@
 
 Este documento planifica mejoras al propio proceso de JKMate-Knowledge (la metodología que usan los 10 repos satélite), no a un producto. Cada fase se implementa creando su spec con `/spec` en el repo que corresponda (varias tocan el propio hub) cuando arranca el trabajo sobre ella.
 
+## Resumen
+
+_Leyenda de emojis en [`comandos-template/roadmap.md`](comandos-template/roadmap.md#leyenda-de-estados)._
+
+| Fase | Título | Estado |
+|------|--------|--------|
+| Fase 1 | Cierre obligatorio del loop spec → documentación viva | 🔴 |
+| Fase 2 | Escenarios WHEN/THEN en los Requerimientos funcionales | 🔴 |
+| Fase 3 | Lint mínimo de specs antes de `Aprobado` | ⚫ |
+| Fase 4 | Sincronización automática de `spec-template.md` a los satélites | 🔴 |
+| Fase 5 | Chequeo de deriva hub ↔ satélites | ⚫ |
+
 ## Fase 1 — Cierre obligatorio del loop spec → documentación viva
 
 **Depende de:** Ninguna

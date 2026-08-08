@@ -161,7 +161,7 @@ specs/
 
 Crear carpetas faltantes.
 
-Copiar tal cual el contenido de [`JKMate-Knowledge/procesos/spec-template.md`](spec-template.md) a `specs/template/spec-template.md` de este repositorio. No redefinir la estructura de la spec acá: si algo de esa plantilla no se ajusta bien a este proyecto, la forma correcta de resolverlo es editar `spec-template.md` en el hub (afecta a todos los proyectos por igual) o documentar la excepción puntual en `docs/conventions/` — nunca reescribir la copia local por separado, porque eso es exactamente la duplicación que queremos evitar.
+Copiar tal cual el contenido de [`JKMate-Knowledge/procesos/spec-template.md`](../spec-template.md) a `specs/template/spec-template.md` de este repositorio. No redefinir la estructura de la spec acá: si algo de esa plantilla no se ajusta bien a este proyecto, la forma correcta de resolverlo es editar `spec-template.md` en el hub (afecta a todos los proyectos por igual) o documentar la excepción puntual en `docs/conventions/` — nunca reescribir la copia local por separado, porque eso es exactamente la duplicación que queremos evitar.
 
 ---
 
@@ -171,7 +171,7 @@ Crear:
 
 docs/INDEX.md
 
-Tabla de navegación con una fila por documento ya generado en las Fases 2 a 4 (`docs/architecture/`, `docs/decisions/` con su estado, `docs/features/`, `docs/conventions/`) más una sección de `specs/` (vacía todavía, se completa a medida que se creen specs con el comando `/spec` — ver [`comandos-template/spec.md`](comandos-template/spec.md)). Objetivo: que un agente pueda decidir qué documento abrir sin tener que leer todos los archivos de `docs/` y `specs/` primero.
+Tabla de navegación con una fila por documento ya generado en las Fases 2 a 4 (`docs/architecture/`, `docs/decisions/` con su estado, `docs/features/`, `docs/conventions/`) más una sección de `specs/` (vacía todavía, se completa a medida que se creen specs con el comando `/spec` — ver [`comandos-template/spec.md`](../comandos-template/spec.md)). Objetivo: que un agente pueda decidir qué documento abrir sin tener que leer todos los archivos de `docs/` y `specs/` primero.
 
 Crear:
 
@@ -187,7 +187,7 @@ Si alguna de las dos secciones de estado ya tiene contenido detallado de fases p
 
 Si el proyecto va a usar Claude Code, no copiar ni editar archivos de `.claude/commands/` a mano. En su lugar:
 
-1. Crear `.sdd/vars.md` en la raíz del repo con los valores relevados en las fases anteriores. Usar como modelo [`vars-template.md`](vars-template.md) del hub. Formato:
+1. Crear `.sdd/vars.md` en la raíz del repo con los valores relevados en las fases anteriores. Usar como modelo [`vars-template.md`](../vars-template.md) del hub. Formato:
 
    ```markdown
    ## RESTRICCIONES_PROYECTO
@@ -207,7 +207,7 @@ Si el proyecto va a usar Claude Code, no copiar ni editar archivos de `.claude/c
    - `RESTRICCIONES_PROYECTO` y `TESTING_FRAMEWORK` **nunca se dejan vacíos del todo**: si no hay nada real que decir (ej. no hay testing automatizado), escribirlo explícitamente — "Sin framework de testing automatizado. No proponer xUnit/NUnit/Jest salvo indicación explícita." — para que el comando `/spec` no asuma algo que no existe.
    - `PLAN_POR_FASES` y `ARGUMENT_HINT_FASE` sí pueden quedar vacíos: el render los borra junto con el texto que los rodea.
 
-2. Si `JKMate-Knowledge` está disponible como carpeta hermana de este repo (ver [`workspace-guide.md`](workspace-guide.md)), correr desde la raíz del proyecto:
+2. Si `JKMate-Knowledge` está disponible como carpeta hermana de este repo (ver [`workspace-guide.md`](../workspace-guide.md)), correr desde la raíz del proyecto:
 
    ```powershell
    ..\JKMate-Knowledge\procesos\render-commands.ps1 -Proyecto .

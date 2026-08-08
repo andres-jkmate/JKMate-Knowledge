@@ -36,7 +36,14 @@ Al finalizar:
 2. Indica riesgos, en particular cualquier supuesto sin confirmar.
 3. Actualizá `docs/INDEX.md` (si existe): la fila de esta spec pasa al estado realmente alcanzado (`En revisión` / `Completado` / lo que corresponda), con el resumen de una línea ajustado si cambió respecto de cuando `/spec` la creó.
 4. Agregá una entrada en `docs/CHANGELOG.md` (si existe) resumiendo qué se cerró, cuándo y por qué — en particular si el resultado difirió de lo planeado en la spec, o si esta tarea cierra una decisión relevante (un ADR, una fase de un roadmap, etc.).
-5. Si esta spec resuelve una fase de `docs/roadmap.md`, actualizá el estado mostrado entre paréntesis en el campo `Spec:` de esa fase (ej. de `Borrador` a `Completado`) — no toques ningún otro contenido de la fase.
+5. Si esta spec resuelve una fase de `docs/roadmap.md`:
+   - Actualizá el estado mostrado entre paréntesis en el campo `Spec:` de esa fase (ej. de `Borrador` a `Completado`) — no toques ningún otro contenido de la fase.
+   - Actualizá el emoji de esa fase en la tabla `## Resumen`, según qué tan completo está `tasks.md`:
+     - 🟡 si las fases Análisis/Implementación todavía tienen tareas `☐`
+     - 🔵 si Implementación está 100% `✅` pero Validación no
+     - 🟠 si Validación está 100% `✅` pero Documentación no
+     - 🟢 si las cuatro fases están 100% `✅` (spec en `Completado`)
+   - Si el emoji queda en 🟢, revisá si alguna otra fase de `docs/roadmap.md` tiene `Depende de` apuntando a esta y está marcada ⚫: si ya no le queda ninguna otra dependencia pendiente, cambiala a 🔴 (desbloqueada, todavía sin spec) — nunca la avances directo a 🟡, esa transición es de `/spec`.
 6. Actualizá `.ai/context.md` ("Estado actual") y `AGENTS.md` ("Estado de implementación actual") si la tarea de documentación no lo hizo ya — mantené estas dos secciones **cortas** (2-4 líneas: estado global vigente + link a `docs/CHANGELOG.md`). El detalle narrativo de esta spec va en el changelog (paso 4), no acá: repetirlo en los tres archivos es lo que los va infestando con el tiempo.
 7. Sugiere próximos pasos.
 
